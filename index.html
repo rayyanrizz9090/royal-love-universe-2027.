@@ -52,7 +52,7 @@ input[type=file]{display:none}
 </head>
 <body>
 <div id="openingFireworks" aria-hidden="true"></div>
-<div id="intro"><div class="intro-inner"><div class="eyebrow">A world made of our moments</div><h1>Our story,<br>our forever.</h1><p>For Zoya — with love, from Rayyan.</p><button id="enter">Begin our journey ✦</button></div></div>
+<div id="intro"><div class="intro-inner"><div class="eyebrow">A world made of our moments</div><h1>Our story,<br>our forever.</h1><p>For Zoya — with love, from Rayyan.</p><button id="enter" type="button" onclick="beginJourney()">Begin our journey ✦</button></div></div>
 <button id="musicToggle">♫ Add music</button><input id="musicFile" type="file" accept="audio/*">
 <main>
 <section id="journey"><div id="world"><canvas id="scene"></canvas><div class="scene-vignette"></div><div class="hud"><div class="kicker" id="chapter">A ROYAL BEGINNING</div><h2 id="sceneTitle">A walk through our little universe</h2><p id="sceneSub">Scroll gently to travel from the palace to the clouds.</p></div><div class="scrollhint">SCROLL TO CONTINUE ↓</div></div></section>
@@ -62,6 +62,14 @@ input[type=file]{display:none}
 <section id="letter"><div class="letter-wrap"><div class="kicker">A little something from me to you</div><h2>One last thing, Zoya…</h2><div class="envelope" id="openLetter"><span>Open my letter ✦</span></div><article class="letter-copy" id="letterCopy"><p>My dearest Zoya,</p><p>As this new year begins, I just want you to know how grateful I am that you became a part of my story. Every little moment with you is special, and every memory gives me another reason to smile.</p><p>I hope we keep making beautiful memories, supporting each other, and growing together. May this year bring you happiness, peace, and everything your heart wishes for.</p><p>Here is to our story and all the chapters still waiting for us.</p><p>With all my love,<br><strong>Rayyan ❤️</strong></p></article></div></section>
 </main><footer>MADE WITH LOVE · RAYYAN × ZOYA · 2027</footer>
 <audio id="audio" loop></audio>
+<script>
+function beginJourney(){
+  const intro=document.getElementById('intro');
+  const journey=document.getElementById('journey');
+  if(intro) intro.classList.add('hide');
+  if(journey) journey.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
