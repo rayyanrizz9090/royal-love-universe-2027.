@@ -325,6 +325,26 @@ body.journey-started{--cinematic-glow:#f4d79a}
 @media(max-width:600px){.museum-grid button{min-height:105px;padding:12px 8px}.first-date-frame:hover{transform:none}.chapter .chapterinner{transition-duration:.55s}#ambientGarden{opacity:.7}}
 @media(prefers-reduced-motion:reduce){#ambientGarden{display:none}.chapter .chapterinner,.letter-page .letter-sheet p{transition:none;opacity:1;transform:none;filter:none}#musicStartScreen .start-screen-ornament,#musicStartScreen .start-screen-content h1,#musicStartScreen .start-screen-content button:after,#finale .final-sparkles i{animation:none}}
 
+ 
+/* Grand midnight countdown: golden orbital ring, final 3-2-1, and 2027 reveal */
+#midnightLock .countdown-frame{position:relative;isolation:isolate;overflow:visible}
+#midnightLock .countdown-frame:before{content:"";position:absolute;z-index:-1;left:50%;top:61%;width:min(330px,92%);height:112px;transform:translate(-50%,-50%);border:1px solid #f4d79a88;border-radius:50%;background:radial-gradient(ellipse,#f4d79a12,transparent 70%);box-shadow:0 0 20px #f4d79a22,inset 0 0 18px #f4d79a12;pointer-events:none}
+#midnightLock .countdown-frame:after{content:"";position:absolute;z-index:-1;left:50%;top:61%;width:min(330px,92%);height:112px;transform:translate(-50%,-50%) rotate(-8deg);border:1px dashed #f4d79a55;border-radius:50%;animation:countdownOrbit 18s linear infinite;pointer-events:none}
+@keyframes countdownOrbit{to{transform:translate(-50%,-50%) rotate(352deg)}}
+.midnight-final-number{position:fixed;z-index:100003;inset:0;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,#1d1535a8,transparent 68%);font:700 clamp(130px,38vw,300px)/1 Georgia,serif;letter-spacing:-.06em;color:#fff0c6;text-shadow:0 0 18px #fff2c6,0 0 55px #f4d79a,0 0 110px #e9a4c5;animation:midnightNumber .92s cubic-bezier(.16,.8,.24,1) both}
+@keyframes midnightNumber{0%{opacity:0;transform:scale(1.8);filter:blur(12px)}22%{opacity:1;filter:blur(0)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.72);filter:blur(4px)}}
+#midnightReveal{position:fixed;z-index:100002;inset:0;display:grid;place-items:center;padding:28px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#69415f 0%,#211a3d 55%,#090817 100%);color:#fff3dc;opacity:0;animation:midnightRevealIn 1.2s ease forwards}
+#midnightReveal:before,#midnightReveal:after{content:"✦";position:absolute;color:#ffe6a6;font-size:clamp(25px,6vw,58px);text-shadow:0 0 24px #ffe6a6;animation:revealStar 2s ease-in-out infinite alternate}
+#midnightReveal:before{left:12%;top:20%}#midnightReveal:after{right:13%;bottom:19%;animation-delay:.6s}
+#midnightReveal .reveal-kicker{font:10px 'DM Sans',sans-serif;letter-spacing:.35em;color:#f3d69c}
+#midnightReveal h2{font:clamp(42px,9vw,86px)/.98 Georgia,serif;margin:24px 0;color:#fff1d4;text-shadow:0 0 36px #f4d79a77}
+#midnightReveal p{font:clamp(15px,3vw,20px)/1.7 'DM Sans',sans-serif;color:#f5dfe8;max-width:550px;margin:0 auto}
+#midnightReveal .reveal-year{font:clamp(74px,18vw,150px)/1 Georgia,serif;color:#f7d99b;text-shadow:0 0 30px #f4d79a,0 0 80px #f4d79a88;margin:14px 0}
+#midnightReveal .reveal-rule{width:min(220px,55vw);height:1px;margin:24px auto;background:linear-gradient(90deg,transparent,#f4d79a,transparent)}
+@keyframes midnightRevealIn{to{opacity:1}}@keyframes revealStar{to{transform:translateY(-18px) rotate(45deg);opacity:.45}}
+@media(prefers-reduced-motion:reduce){#midnightLock .countdown-frame:after,#midnightReveal:before,#midnightReveal:after{animation:none}.midnight-final-number{animation:none;opacity:1}}
+@media(max-width:430px){#midnightLock .countdown-frame:before,#midnightLock .countdown-frame:after{width:280px;height:100px}}
+
 </style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"></head><body>
 <div id="musicStartScreen" role="dialog" aria-modal="true" aria-label="Start the New Year surprise"><div class="start-screen-stars" aria-hidden="true"></div><div class="start-screen-content"><div class="start-screen-kicker">A LITTLE SURPRISE FOR YOU</div><div class="start-screen-ornament">✧</div><h1>OUR NEW YEAR<br>JOURNEY</h1><p>One little start. A whole universe of memories.</p><button id="beginSurprise" type="button">START ♡</button><div class="start-screen-foot">MADE WITH LOVE · RAYYAN & ZOYA</div></div></div>
 
@@ -401,7 +421,8 @@ body.journey-started{--cinematic-glow:#f4d79a}
   if(done)return;done=true;if(timer)clearInterval(timer);clearInterval(roseTimer);
   document.body.classList.remove('midnight-locked');
   gate.classList.add('unlocked');
-  for(let i=0;i<5;i++){const burst=document.createElement('i');burst.className='midnight-burst';burst.style.setProperty('--x',(12+i*19)+'vw');burst.style.setProperty('--y',(22+(i%2)*48)+'vh');document.body.appendChild(burst);setTimeout(()=>burst.remove(),1900);}
+  for(let i=0;i<12;i++){const burst=document.createElement('i');burst.className='midnight-burst';burst.style.setProperty('--x',(5+i*8)+'vw');burst.style.setProperty('--y',(16+(i%3)*31)+'vh');document.body.appendChild(burst);setTimeout(()=>burst.remove(),1900);}
+  if(window.__launchMidnightReveal)window.__launchMidnightReveal();
   setTimeout(()=>gate.remove(),1600);
   setTimeout(()=>{const start=document.getElementById('startFlight');if(start&&document.getElementById('intro'))start.click();},7200);
  }
@@ -416,7 +437,7 @@ body.journey-started{--cinematic-glow:#f4d79a}
   const pct=Math.max(0,Math.min(100,((Date.now()-journeyStart)/(target-journeyStart))*100));
   if(progress)progress.style.width=pct.toFixed(3)+'%';
   if(progressText)progressText.textContent=pct.toFixed(1)+'%';
-  if(diff<=10000){gate.classList.add('lock-final-count');if(moment)moment.textContent=seconds>0?' '+seconds+' · GET READY FOR 2027 ✨':'WELCOME TO 2027 ✨';}
+  if(diff<=10000){gate.classList.add('lock-final-count');if(moment)moment.textContent=seconds>0?' '+seconds+' · GET READY FOR 2027 ✨':'WELCOME TO 2027 ✨';if(diff<=3000&&diff>0&&lastSpokenSecond!==seconds){lastSpokenSecond=seconds;if(window.__showMidnightBeat)window.__showMidnightBeat(seconds);}}
   else if(moment)moment.textContent='A beautiful new chapter is almost here ♡';
  }
  document.body.classList.add('midnight-locked');tick();timer=setInterval(tick,250);
@@ -504,6 +525,26 @@ if(openLetter&&secretLetter&&closeLetter){
   }),{threshold:.28});
   if(castle)sceneObserver.observe(castle);if(finale)sceneObserver.observe(finale);
  }else{if(castle)castle.classList.add('castle-awake');}
+})();
+</script>
+
+<script>
+/* Midnight countdown finale: final three beats, golden burst, then the 2027 reveal. */
+(function(){
+ const gate=document.getElementById('midnightLock');if(!gate)return;
+ const target=new Date(2027,0,1,0,0,0,0).getTime();
+ let lastSpokenSecond=null;
+ function showBeat(number){
+  const beat=document.createElement('div');beat.className='midnight-final-number';beat.setAttribute('aria-hidden','true');beat.textContent=String(number);document.body.appendChild(beat);setTimeout(()=>beat.remove(),980);
+ }
+ function launchReveal(){
+  if(document.getElementById('midnightReveal'))return;
+  const reveal=document.createElement('div');reveal.id='midnightReveal';reveal.setAttribute('role','status');reveal.innerHTML='<div><div class="reveal-kicker">THE WAIT IS OVER · A NEW CHAPTER BEGINS</div><div class="reveal-year">2027</div><div class="reveal-rule"></div><h2>WELCOME TO 2027,<br>ZOYA!</h2><p>May this year bring you beautiful beginnings, golden moments and a thousand reasons to smile. ♡</p><div class="reveal-kicker" style="margin-top:30px">RAYYAN & ZOYA · OUR NEXT CHAPTER</div></div>';
+  document.body.appendChild(reveal);
+  setTimeout(()=>{reveal.style.transition='opacity 1s ease';reveal.style.opacity='0';setTimeout(()=>reveal.remove(),1050)},4300);
+ }
+ // The main countdown below remains the single source of truth for the timer and automatic unlock.
+ window.__showMidnightBeat=showBeat;window.__launchMidnightReveal=launchReveal;
 })();
 </script>
 </body></html>
