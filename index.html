@@ -275,6 +275,56 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
 
 /* Start screen appears before countdown; music begins on the visitor's tap. */
 #musicStartScreen{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;overflow:hidden;padding:28px 20px;text-align:center;color:#fff4e5;background:radial-gradient(ellipse at 50% 40%,#48304f 0%,#211b3b 52%,#090817 100%);transition:opacity .8s ease,visibility .8s ease}#musicStartScreen.leaving{opacity:0;visibility:hidden;pointer-events:none}.start-screen-stars{position:absolute;inset:0;opacity:.8;background-image:radial-gradient(2px 2px at 15% 20%,#ffe8b9 60%,transparent),radial-gradient(1px 1px at 78% 16%,#fff 60%,transparent),radial-gradient(2px 2px at 88% 70%,#f4d79a 60%,transparent),radial-gradient(1px 1px at 22% 82%,#fff 60%,transparent),radial-gradient(1px 1px at 54% 9%,#fff 60%,transparent);background-size:310px 260px;animation:lockStarDrift 24s linear infinite}.start-screen-content{position:relative;z-index:1;width:min(620px,100%);animation:lockRise 1.2s both}.start-screen-kicker,.start-screen-foot{font:10px 'DM Sans',sans-serif;letter-spacing:.23em;color:#e9cf9e}.start-screen-ornament{font-size:43px;color:#f4d79a;margin:28px 0 15px;text-shadow:0 0 25px #f4d79a88}.start-screen-content h1{font:clamp(40px,10vw,76px)/.98 Georgia,serif;letter-spacing:.06em;margin:12px 0 18px;color:#fff2dd}.start-screen-content p{font:14px/1.7 'DM Sans',sans-serif;color:#e5d6c2;margin:0 auto 30px;max-width:340px}.start-screen-content button{padding:16px 28px;border:1px solid #f4d79a;border-radius:99px;background:linear-gradient(135deg,#f6dfad,#c99b62);color:#241a2c;font:700 11px 'DM Sans',sans-serif;letter-spacing:.17em;box-shadow:0 0 32px #f4d79a55;cursor:pointer;animation:buttonGlow 2s ease-in-out infinite alternate}.start-screen-foot{margin-top:36px;font-size:8px}
+
+/* 2027 cinematic polish pack: opening, travel transitions, garden, museum, castle, letters, finale, mobile */
+body.journey-started{--cinematic-glow:#f4d79a}
+#musicStartScreen .start-screen-ornament{animation:openingOrbit 7s linear infinite,openingGlow 2.4s ease-in-out infinite alternate}
+#musicStartScreen .start-screen-content h1{animation:openingTitle 1.35s .15s both}
+#musicStartScreen .start-screen-content button{position:relative;overflow:hidden}
+#musicStartScreen .start-screen-content button:after{content:"";position:absolute;inset:-40% auto -40% -45%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff9dfaa,transparent);animation:buttonShine 3.2s ease-in-out infinite}
+@keyframes openingOrbit{to{transform:rotate(360deg)}}@keyframes openingGlow{to{text-shadow:0 0 38px #ffe6a6,0 0 70px #e6a8c7}}@keyframes openingTitle{from{opacity:0;transform:translateY(22px);letter-spacing:.2em}to{opacity:1;transform:none;letter-spacing:.06em}}@keyframes buttonShine{0%,45%{left:-45%}80%,100%{left:130%}}
+/* Gentle rose garden, kept lightweight and behind the page content */
+#ambientGarden{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-petal{position:absolute;top:-28px;left:var(--x);width:10px;height:16px;border-radius:85% 15% 75% 25%;background:linear-gradient(145deg,#ffe0e9,#c65c86 70%,#7c3159);opacity:0;filter:drop-shadow(0 2px 3px #17091c88);animation:ambientPetalFall var(--t) linear forwards;will-change:transform,opacity}
+@keyframes ambientPetalFall{0%{opacity:0;transform:translate3d(0,-4vh,0) rotate(0)}10%{opacity:.72}50%{transform:translate3d(var(--drift),52vh,0) rotate(220deg)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-.55),108vh,0) rotate(480deg)}}
+/* Chapter-to-chapter cinematic camera movement */
+.chapter .chapterinner{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease,opacity .8s ease}
+.chapter:not(.is-visible) .chapterinner{transform:translateY(28px) scale(.985);filter:blur(2px);opacity:.25}
+.chapter.is-visible .chapterinner{transform:none;filter:none;opacity:1}
+.chapter.is-visible .eyebrow{animation:eyebrowReveal .75s .12s both}
+@keyframes eyebrowReveal{from{opacity:0;letter-spacing:.65em}to{opacity:1;letter-spacing:.3em}}
+/* Museum: framed, touch-friendly memories */
+.museum-grid button{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.museum-grid button:before{content:"";position:absolute;inset:5px;border:1px solid #f4d79a55;border-radius:inherit;pointer-events:none}
+.museum-grid button:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 25%,#fff5df18 48%,transparent 72%);transform:translateX(-120%);transition:transform .8s ease}
+.museum-grid button:hover,.museum-grid button:focus-visible{transform:translateY(-7px) rotate(-1deg);box-shadow:0 18px 42px #0008,0 0 24px #f4d79a33;border-color:#f4d79a}
+.museum-grid button:hover:after,.museum-grid button:focus-visible:after{transform:translateX(120%)}
+.first-date-frame{transition:transform .5s ease,box-shadow .5s ease}
+.first-date-frame:hover{transform:perspective(900px) rotateY(-3deg) scale(1.015);box-shadow:0 24px 65px #0009,0 0 30px #f4d79a33}
+/* Castle arrival: doors open when the interlude enters view */
+#castle.castle-awake .castle-door{transform:translateX(-24%) scaleX(.72);transform-origin:left center;filter:brightness(1.7);transition:transform 1.5s ease,filter 1.5s ease}
+#castle.castle-awake .castle-building{filter:drop-shadow(0 0 28px #f4d79a88);transition:filter 1.2s ease}
+#castle.castle-awake .castle-couple{animation:castleArrival 2s ease both}
+@keyframes castleArrival{0%{opacity:0;transform:translateY(24px) scale(.9)}65%{opacity:1;transform:translateY(-5px) scale(1.04)}100%{opacity:1;transform:none}}
+/* Letter reveals: readable, staggered paragraphs rather than fast typing */
+.letter-page .letter-sheet p{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.letter-page.is-visible .letter-sheet p{opacity:1;transform:none}
+.letter-page.is-visible .letter-sheet p:nth-of-type(2){transition-delay:.08s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(3){transition-delay:.16s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(4){transition-delay:.24s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(5){transition-delay:.32s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(6){transition-delay:.4s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(7){transition-delay:.48s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(8){transition-delay:.56s}
+.letter-page.is-visible .letter-sheet p:nth-of-type(9){transition-delay:.64s}
+/* Finale fireworks, triggered when the final page is reached */
+#finale .final-sparkles i{animation:finalSparkle 2.2s ease-in-out infinite alternate}
+#finale .final-sparkles i:nth-child(even){animation-delay:.8s}
+#finale.finale-awake:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 25%,#ffe8a966 0 2px,transparent 4px),radial-gradient(circle at 78% 18%,#f6bdd966 0 2px,transparent 4px),radial-gradient(circle at 72% 72%,#fff3c966 0 2px,transparent 4px);animation:finaleFlash 2.4s ease-out both}
+@keyframes finalSparkle{to{opacity:.35;transform:translateY(-12px) rotate(45deg);filter:drop-shadow(0 0 12px #ffe6a6)}}@keyframes finaleFlash{0%{opacity:0;transform:scale(.85)}25%{opacity:1}100%{opacity:.25;transform:scale(1.12)}}
+@media(max-width:600px){.museum-grid button{min-height:105px;padding:12px 8px}.first-date-frame:hover{transform:none}.chapter .chapterinner{transition-duration:.55s}#ambientGarden{opacity:.7}}
+@media(prefers-reduced-motion:reduce){#ambientGarden{display:none}.chapter .chapterinner,.letter-page .letter-sheet p{transition:none;opacity:1;transform:none;filter:none}#musicStartScreen .start-screen-ornament,#musicStartScreen .start-screen-content h1,#musicStartScreen .start-screen-content button:after,#finale .final-sparkles i{animation:none}}
+
 </style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"></head><body>
 <div id="musicStartScreen" role="dialog" aria-modal="true" aria-label="Start the New Year surprise"><div class="start-screen-stars" aria-hidden="true"></div><div class="start-screen-content"><div class="start-screen-kicker">A LITTLE SURPRISE FOR YOU</div><div class="start-screen-ornament">✧</div><h1>OUR NEW YEAR<br>JOURNEY</h1><p>One little start. A whole universe of memories.</p><button id="beginSurprise" type="button">START ♡</button><div class="start-screen-foot">MADE WITH LOVE · RAYYAN & ZOYA</div></div></div>
 
@@ -423,4 +473,37 @@ if(openLetter&&secretLetter&&closeLetter){
   setTimeout(()=>screen.remove(),850);
  });
 })();</script>
+
+<script>
+/* Seven-upgrade enhancement controller: no new controls, no changes to the 25 numbered chapters. */
+(function(){
+ const body=document.body;
+ const startButton=document.getElementById('beginSurprise');
+ if(startButton)startButton.addEventListener('click',()=>body.classList.add('journey-started'),{once:true});
+ const garden=document.createElement('div');garden.id='ambientGarden';garden.setAttribute('aria-hidden','true');body.appendChild(garden);
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let petalTimer=null;
+ function dropAmbientPetal(){
+  if(reduced||!body.classList.contains('journey-started')||document.hidden)return;
+  if(garden.childElementCount>12)return;
+  const p=document.createElement('i');p.className='ambient-petal';
+  p.style.setProperty('--x',Math.random()*100+'vw');
+  p.style.setProperty('--t',(8+Math.random()*7)+'s');
+  p.style.setProperty('--drift',(-55+Math.random()*110)+'px');
+  p.style.transform='rotate('+(Math.random()*180)+'deg)';
+  garden.appendChild(p);setTimeout(()=>p.remove(),16000);
+ }
+ if(!reduced){petalTimer=setInterval(dropAmbientPetal,2100);document.addEventListener('visibilitychange',()=>{if(document.hidden&&petalTimer){clearInterval(petalTimer);petalTimer=null}else if(!document.hidden&&!petalTimer)petalTimer=setInterval(dropAmbientPetal,2100);});}
+ const castle=document.getElementById('castle'),finale=document.getElementById('finale');
+ if('IntersectionObserver' in window){
+  const sceneObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    if(entry.target===castle)castle.classList.add('castle-awake');
+    if(entry.target===finale){finale.classList.remove('finale-awake');void finale.offsetWidth;finale.classList.add('finale-awake');}
+   }
+  }),{threshold:.28});
+  if(castle)sceneObserver.observe(castle);if(finale)sceneObserver.observe(finale);
+ }else{if(castle)castle.classList.add('castle-awake');}
+})();
+</script>
 </body></html>
