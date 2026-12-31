@@ -263,6 +263,11 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
 @keyframes midnightBurst{0%{box-shadow:0 0 0 0 #f4d79a,0 0 0 0 #f5c4d8,0 0 0 0 #fff;opacity:1}100%{box-shadow:0 -85px 0 -2px #f4d79a,60px -60px 0 -2px #f5c4d8,85px 0 0 -2px #fff,60px 60px 0 -2px #f4d79a,0 85px 0 -2px #f5c4d8,-60px 60px 0 -2px #fff,-85px 0 0 -2px #f4d79a,-60px -60px 0 -2px #f5c4d8;opacity:0}}
 @media(max-width:420px){.countdown{gap:7px}.countdown>div{min-width:42px}.countdown strong{font-size:30px}.countdown span{font-size:8px}.lock-kicker{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.lock-stars,.lock-emblem,.lock-content{animation:none}}
+
+/* Soft rose rain over the midnight countdown */
+.rose-rain{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.falling-rose{position:absolute;top:-55px;left:var(--left);font-size:var(--size);opacity:0;filter:drop-shadow(0 3px 7px #d95d8a66);animation:roseFall var(--duration) linear forwards;will-change:transform,opacity}
+@keyframes roseFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:var(--opacity)}50%{transform:translate3d(var(--drift),52vh,0) rotate(190deg)}100%{transform:translate3d(calc(var(--drift)*-.45),112vh,0) rotate(390deg);opacity:0}}
 </style></head><body>
 <div id="midnightLock" role="dialog" aria-modal="true" aria-label="New Year countdown lock"><div class="lock-stars" aria-hidden="true"></div><div class="lock-content"><div class="lock-kicker">A PRIVATE NEW YEAR SURPRISE · RAYYAN & ZOYA</div><div class="lock-emblem">✧</div><p class="lock-overline">THE JOURNEY OPENS AT MIDNIGHT</p><h1>WAIT FOR<br><em>2027</em></h1><p class="lock-message">This little universe is waiting for the New Year.<br>At exactly 12:00 AM, it will unlock automatically.</p><div class="countdown-frame"><div class="countdown-label">TIME LEFT UNTIL THE NEW YEAR</div><div class="countdown" aria-live="off"><div><strong id="cdDays">00</strong><span>DAYS</span></div><b>:</b><div><strong id="cdHours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="cdMinutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="cdSeconds">00</strong><span>SECONDS</span></div></div></div><div class="lock-foot">NO BUTTON NEEDED · IT UNLOCKS ON ITS OWN ♡</div></div><div class="lock-bottom">31 DECEMBER 2026 &nbsp; · &nbsp; DEPARTURE AT 00:00</div></div>
 <div id="intro" aria-label="2026 to 2027 flight opening">
@@ -310,11 +315,26 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
  const gate=document.getElementById('midnightLock');
  if(!gate)return;
  const target=new Date(2027,0,1,0,0,0,0).getTime();
+ const rain=document.createElement('div');rain.className='rose-rain';rain.setAttribute('aria-hidden','true');gate.appendChild(rain);
+ const roseChars=['🌹','🌹','🥀','🌸'];
+ function dropRose(){
+  if(done||!gate.isConnected)return;
+  const rose=document.createElement('span');rose.className='falling-rose';rose.textContent=roseChars[Math.floor(Math.random()*roseChars.length)];
+  rose.style.setProperty('--left',Math.random()*100+'vw');
+  rose.style.setProperty('--size',(17+Math.random()*17)+'px');
+  rose.style.setProperty('--duration',(5+Math.random()*5)+'s');
+  rose.style.setProperty('--drift',(-65+Math.random()*130)+'px');
+  rose.style.setProperty('--opacity',(0.55+Math.random()*.4).toFixed(2));
+  rain.appendChild(rose);setTimeout(()=>rose.remove(),10500);
+ }
+ for(let i=0;i<9;i++)setTimeout(dropRose,i*260);
+ const roseTimer=setInterval(dropRose,1000);
+
  const ids={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
  let timer=null,done=false;
  function pad(n){return String(n).padStart(2,'0')}
  function unlock(){
-  if(done)return;done=true;if(timer)clearInterval(timer);
+  if(done)return;done=true;if(timer)clearInterval(timer);clearInterval(roseTimer);
   document.body.classList.remove('midnight-locked');
   gate.classList.add('unlocked');
   for(let i=0;i<5;i++){const burst=document.createElement('i');burst.className='midnight-burst';burst.style.setProperty('--x',(12+i*19)+'vw');burst.style.setProperty('--y',(22+(i%2)*48)+'vh');document.body.appendChild(burst);setTimeout(()=>burst.remove(),1900);}
