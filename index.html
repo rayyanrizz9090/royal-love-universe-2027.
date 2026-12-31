@@ -379,6 +379,20 @@ body.journey-started{--cinematic-glow:#f4d79a}
   transform: none !important;
   transition: none !important;
 }
+/* Stabilise layered character artwork on mobile GPUs to prevent intermittent repaint flashes. */
+.human,.human i,.person,.person *,.travellers,.castle-couple {
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.human,.person,.travellers,.castle-couple {
+  -webkit-transform:translateZ(0);
+  transform:translateZ(0);
+  isolation:isolate;
+}
+.human .head,.human .torso,.human .arm,.human .leg {
+  will-change:transform;
+}
+/* Do not restart the finale flash every time the last chapter re-enters view. */
 </style>
 </head><body class="journey-started">
 
@@ -527,7 +541,7 @@ if(openLetter&&secretLetter&&closeLetter){
   const sceneObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(entry.isIntersecting){
     if(entry.target===castle)castle.classList.add('castle-awake');
-    if(entry.target===finale){finale.classList.remove('finale-awake');void finale.offsetWidth;finale.classList.add('finale-awake');}
+    if(entry.target===finale&&!finale.classList.contains('finale-awake')){finale.classList.add('finale-awake');}
    }
   }),{threshold:.28});
   if(castle)sceneObserver.observe(castle);if(finale)sceneObserver.observe(finale);
