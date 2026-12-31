@@ -145,12 +145,12 @@ for(const x of [-4,4]){box(.5,5,1.1,gold,x,2.8,-9);cyl(.5,.7,.5,gold,x,5.5,-9,8)
 box(20,.7,16,marble,0,4.2,-34);
 for(const x of [-9,9]){box(.45,2.5,.45,gold,x,5.7,-34);cyl(.42,.42,.35,gold,x,7,-34,8)}
 const stars=new THREE.Group();scene.add(stars);for(let i=0;i<500;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color:i%5?0xffdfaa:0xffffff}));s.position.set((Math.random()-.5)*90,Math.random()*35+4,-Math.random()*100);stars.add(s)}
-let progress=0,tab='journey';function setProgress(p){progress=Math.max(0,Math.min(1,p));const cloud=p>.58;camera.position.set(Math.sin(p*2)*1.2,5+p*9,18-p*40);camera.lookAt(0,2+p*7,-12-p*32);man.root.position.z=2-p*28;woman.root.position.z=2-p*28;man.root.position.y=p*5;woman.root.position.y=p*5;man.root.position.x=-.55;woman.root.position.x=.55;scene.fog.density=cloud?.004:.003;scene.fog.color.set(cloud?0xd8d8ec:0xb99475);scene.background=new THREE.Color(cloud?0xc9c4d9:0xb99475);document.querySelector('#chapter').textContent=p<.32?'A ROYAL BEGINNING':p<.68?'OUR STORY IN THE STARS':'ABOVE THE CLOUDS';document.querySelector('#sceneTitle').textContent=p<.32?'A walk through our little universe':p<.68?'Every step, a memory':'A sky full of forever';document.querySelector('#sceneSub').textContent=p<.32?'Two hearts, one beautiful journey.':p<.68?'The best chapters are the ones we write together.':'May every new year bring us closer.'}
-let last=0;function animate(t){requestAnimationFrame(animate);const time=t*.001;for(const [i,h] of [man,woman].entries()){const swing=Math.sin(time*4+i*.3)*.42;h.legs[0].rotation.x=swing;h.legs[1].rotation.x=-swing;h.arms[0].rotation.x=-swing*.45;h.arms[1].rotation.x=swing*.45;h.root.position.y+=(progress*5+Math.abs(Math.sin(time*4))*.035-h.root.position.y)*.08}hand1.position.set(0,1.95+progress*5,2-progress*28);meTag.position.set(man.root.position.x,4.1+progress*5,man.root.position.z);zoyaTag.position.set(woman.root.position.x,4.1+progress*5,woman.root.position.z);stars.rotation.y=time*.006;clouds.position.x=Math.sin(time*.08)*.7;for(const m of pathMemories){const d=Math.abs(progress-m.progress);const target=d<.24?1:0.001;m.g.scale.lerp(new THREE.Vector3(target,target,target),.06);m.g.position.y=3.4+Math.sin(time*1.2+m.progress*8)*.12}renderer.render(scene,camera)}animate(0);
+let progress=0,tab='journey';function setProgress(p){progress=Math.max(0,Math.min(1,p));const cloud=p>.58;camera.position.set(Math.sin(p*2)*.7,5+p*6.1,18-p*38);camera.lookAt(0,2+p*5.2,-12-p*31);const walkZ=2-p*30;const climb=Math.max(0,Math.min(1,(p-.16)/.72));const walkY=climb*4.15;man.root.position.z=walkZ;woman.root.position.z=walkZ;man.root.position.y=walkY;woman.root.position.y=walkY;man.root.position.x=-.55;woman.root.position.x=.55;scene.fog.density=cloud?.004:.003;scene.fog.color.set(cloud?0xd8d8ec:0xb99475);scene.background=new THREE.Color(cloud?0xc9c4d9:0xb99475);document.querySelector('#chapter').textContent=p<.32?'A ROYAL BEGINNING':p<.68?'OUR STORY IN THE STARS':'ABOVE THE CLOUDS';document.querySelector('#sceneTitle').textContent=p<.32?'A walk through our little universe':p<.68?'Every step, a memory':'A sky full of forever';document.querySelector('#sceneSub').textContent=p<.32?'Two hearts, one beautiful journey.':p<.68?'The best chapters are the ones we write together.':'May every new year bring us closer.'}
+let last=0;function animate(t){requestAnimationFrame(animate);const time=t*.001;for(const [i,h] of [man,woman].entries()){const swing=Math.sin(time*4+i*.3)*.42;h.legs[0].rotation.x=swing;h.legs[1].rotation.x=-swing;h.arms[0].rotation.x=-swing*.45;h.arms[1].rotation.x=swing*.45;h.root.position.y+=(Math.max(0,Math.min(1,(progress-.16)/.72))*4.15+Math.abs(Math.sin(time*4))*.025-h.root.position.y)*.08}hand1.position.set(0,1.95+progress*5,2-progress*28);meTag.position.set(man.root.position.x,4.1+progress*5,man.root.position.z);zoyaTag.position.set(woman.root.position.x,4.1+progress*5,woman.root.position.z);stars.rotation.y=time*.006;clouds.position.x=Math.sin(time*.08)*.7;for(const m of pathMemories){const d=Math.abs(progress-m.progress);const target=d<.24?1:0.001;m.g.scale.lerp(new THREE.Vector3(target,target,target),.06);m.g.position.y=3.4+Math.sin(time*1.2+m.progress*8)*.12}renderer.render(scene,camera)}animate(0);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 addEventListener('scroll',()=>{const r=document.querySelector('#journey').getBoundingClientRect();setProgress(Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))))},{passive:true});setProgress(0);
 
-document.querySelector('#enter').addEventListener('click',()=>{document.querySelector('#intro').classList.add('hide');document.querySelector('#journey').scrollIntoView({behavior:'smooth'})});
+document.querySelector('#enter').addEventListener('click',()=>{document.querySelector('#intro').classList.add('hide');document.querySelector('#journey').scrollIntoView({behavior:'smooth'});cinematicActive=true;journeyStart=performance.now();requestAnimationFrame(autoJourney)});
 const audio=document.querySelector('#audio'),musicFile=document.querySelector('#musicFile'),musicToggle=document.querySelector('#musicToggle');musicToggle.onclick=()=>{if(!audio.src){musicFile.click();return}if(audio.paused){audio.play();musicToggle.textContent='Ⅱ Pause music'}else{audio.pause();musicToggle.textContent='♫ Play music'}};musicFile.onchange=e=>{const f=e.target.files[0];if(f){audio.src=URL.createObjectURL(f);audio.play().catch(()=>{});musicToggle.textContent='Ⅱ Pause music'}};
 const photos=[];const gallery=document.querySelector('#gallery');function renderGallery(){gallery.innerHTML='';for(let i=0;i<Math.max(photos.length,6);i++){const p=photos[i],card=document.createElement('article');card.className='memory';const ph=document.createElement('div');ph.className='photo';if(p){const img=document.createElement('img');img.src=p.url;img.alt=p.title;ph.append(img)}else ph.textContent=i===0?'Our First Date ✦
 Your photo goes here':'A beautiful memory ✧
@@ -161,13 +161,13 @@ document.querySelector('#openLetter').addEventListener('click',()=>{document.que
 // The letter is already unfolded when the page opens.
 document.querySelector('#letterCopy').classList.add('open');document.querySelector('#openLetter').style.display='none';
 // Cinematic autoplay: the couple walks up to the rooftop, then the page reveals each chapter.
-let cinematicActive=true;
+let cinematicActive=false;
 let userTookControl=false;
 const takeControl=()=>{userTookControl=true;cinematicActive=false};
 addEventListener('wheel',takeControl,{passive:true,once:true});
 addEventListener('touchstart',takeControl,{passive:true,once:true});
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))takeControl()},{once:true});
-const journeyStart=performance.now();
+let journeyStart=0;
 function autoJourney(now){
   if(!cinematicActive)return;
   const elapsed=(now-journeyStart)/10000;
@@ -193,7 +193,7 @@ function autoJourney(now){
   }
 }
 setProgress(0);
-requestAnimationFrame(autoJourney);
+
 
 </script>
 </body></html>
