@@ -421,7 +421,7 @@ body.journey-started{--cinematic-glow:#f4d79a}
  if(Date.now()>=target){gate.remove();setTimeout(()=>{const start=document.getElementById('startFlight');if(start&&document.getElementById('intro'))start.click();},7200);return;}
  const rain=document.createElement('div');rain.className='rose-rain';rain.setAttribute('aria-hidden','true');gate.appendChild(rain);
  const roseArt='<img class="real-rose-photo" src="https://images.rawpixel.com/image_png_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTEyL3Jhd3BpeGVsX29mZmljZV80NV9waG90b19vZl9mbG9hdGluZ190aW55X3NvbWVfcmVkX3Jvc2VfcGV0YWxzX182MTc5ZGFjMi1hY2VkLTQzZjItYTY0Zi0wMDlkYTBhYzgyNDgucG5n.png" alt="" draggable="false">';
- function dropRose()){
+ function dropRose(){
   if(done||!gate.isConnected)return;
   const rose=document.createElement('span');rose.className='falling-rose';rose.innerHTML=roseArt;
   rose.style.setProperty('--left',Math.random()*100+'vw');
