@@ -402,6 +402,19 @@ body.journey-started{--cinematic-glow:#f4d79a}
   #intro:after{animation:none!important}
   #newyear:after,#finale:after{animation:none!important}
 }
+/* Countdown lock: keep the clock and nearby decoration steady to stop mobile repaint flicker. */
+#midnightLock .lock-stars,#midnightLock .lock-sky-glow,#midnightLock .lock-emblem,
+#midnightLock .midnight-clock,#midnightLock .clock-second,#midnightLock .countdown-frame:after,
+#midnightLock.lock-final-count .lock-emblem,#midnightLock.lock-final-count .midnight-clock{
+ animation:none!important;transform:none!important;filter:none!important;
+}
+#midnightLock .countdown-frame:after{display:none!important}
+#midnightLock .lock-stars{background-position:0 0!important}
+#midnightLock .midnight-clock{box-shadow:0 0 16px #f4d79a22,inset 0 0 12px #f4d79a12}
+@media(max-width:700px){
+ #midnightLock .countdown-frame{backdrop-filter:none;-webkit-backdrop-filter:none}
+ #midnightLock .lock-sky-glow{display:none}
+}
 /* Do not restart the finale flash every time the last chapter re-enters view. */
 </style>
 </head><body class="journey-started">
@@ -495,17 +508,36 @@ body.journey-started{--cinematic-glow:#f4d79a}
 const musicFrame=document.getElementById('journeyMusic');
 const musicButton=document.getElementById('musicEnable');
 if(musicFrame&&musicButton){
- let musicRetry=null,musicAttempts=0;
- const sendMusicCommand=(func,args=[])=>{try{musicFrame.contentWindow.postMessage(JSON.stringify({event:'command',func,args}), 'https://www.youtube-nocookie.com');}catch(e){}};
- musicButton.addEventListener('click',()=>{
-  musicAttempts=0;musicButton.textContent='♫ STARTING MUSIC…';musicButton.disabled=true;
-  sendMusicCommand('unMute');sendMusicCommand('setVolume',[100]);sendMusicCommand('playVideo');
-  if(musicRetry)clearInterval(musicRetry);
-  musicRetry=setInterval(()=>{
-   musicAttempts++;sendMusicCommand('unMute');sendMusicCommand('playVideo');
-   if(musicAttempts>=12){clearInterval(musicRetry);musicRetry=null;musicButton.disabled=false;musicButton.textContent='♫ IF SILENT, TAP AGAIN';}
-  },450);
- },{passive:true});
+ let player=null,playerReady=false,playRequested=false;
+ musicButton.textContent='♫ ENABLE MUSIC';
+ musicButton.disabled=false;
+ window.onYouTubeIframeAPIReady=function(){
+  if(!window.YT||!window.YT.Player)return;
+  player=new YT.Player('journeyMusic',{
+   events:{
+    onReady:function(){playerReady=true;musicButton.textContent='♫ PLAY MUSIC';if(playRequested)startMusic();},
+    onStateChange:function(event){
+     if(event.data===YT.PlayerState.PLAYING){musicButton.hidden=true;}
+     else if(event.data===YT.PlayerState.ENDED){try{player.playVideo();}catch(e){}}
+    },
+    onError:function(){musicButton.hidden=false;musicButton.disabled=false;musicButton.textContent='♫ OPEN SONG';musicButton.onclick=function(){window.open('https://www.youtube.com/watch?v=K2bLhrOrYHQ','_blank','noopener');};}
+   }
+  });
+ };
+ function startMusic(){
+  if(!playerReady||!player){playRequested=true;musicButton.textContent='♫ LOADING MUSIC…';return;}
+  try{
+   player.unMute();player.setVolume(100);player.playVideo();
+   musicButton.textContent='♫ STARTING…';
+   setTimeout(function(){if(!musicButton.hidden){musicButton.textContent='♫ TAP TO RETRY';musicButton.disabled=false;}},2200);
+  }catch(e){musicButton.textContent='♫ TAP TO RETRY';musicButton.disabled=false;}
+ }
+ musicButton.addEventListener('click',function(){
+  playRequested=true;
+  if(!playerReady){musicButton.textContent='♫ LOADING MUSIC…';return;}
+  startMusic();
+ });
+ const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.async=true;document.head.appendChild(api);
 }
 const links=document.querySelectorAll('nav a');
 const sections=document.querySelectorAll('.page');
