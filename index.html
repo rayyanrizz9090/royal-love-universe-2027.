@@ -290,13 +290,8 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
 
 
 
-/* 2027 cinematic polish pack: opening, travel transitions, garden, museum, castle, letters, finale, mobile */
+/* 2027 cinematic polish pack: travel transitions, garden, museum, castle, letters, finale, mobile */
 body.journey-started{--cinematic-glow:#f4d79a}
-#musicStartScreen .start-screen-ornament{animation:openingOrbit 7s linear infinite,openingGlow 2.4s ease-in-out infinite alternate}
-#musicStartScreen .start-screen-content h1{animation:openingTitle 1.35s .15s both}
-#musicStartScreen .start-screen-content button{position:relative;overflow:hidden}
-#musicStartScreen .start-screen-content button:after{content:"";position:absolute;inset:-40% auto -40% -45%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff9dfaa,transparent);animation:buttonShine 3.2s ease-in-out infinite}
-@keyframes openingOrbit{to{transform:rotate(360deg)}}@keyframes openingGlow{to{text-shadow:0 0 38px #ffe6a6,0 0 70px #e6a8c7}}@keyframes openingTitle{from{opacity:0;transform:translateY(22px);letter-spacing:.2em}to{opacity:1;transform:none;letter-spacing:.06em}}@keyframes buttonShine{0%,45%{left:-45%}80%,100%{left:130%}}
 /* Gentle rose garden, kept lightweight and behind the page content */
 #ambientGarden{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
 .ambient-petal{position:absolute;top:-28px;left:var(--x);width:10px;height:16px;border-radius:85% 15% 75% 25%;background:linear-gradient(145deg,#ffe0e9,#c65c86 70%,#7c3159);opacity:0;filter:drop-shadow(0 2px 3px #17091c88);animation:ambientPetalFall var(--t) linear forwards;will-change:transform,opacity}
