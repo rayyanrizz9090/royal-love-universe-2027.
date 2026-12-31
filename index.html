@@ -315,6 +315,7 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
  const gate=document.getElementById('midnightLock');
  if(!gate)return;
  const target=new Date(2027,0,1,0,0,0,0).getTime();
+ if(Date.now()>=target){gate.remove();return;}
  const rain=document.createElement('div');rain.className='rose-rain';rain.setAttribute('aria-hidden','true');gate.appendChild(rain);
  const roseChars=['🌹','🌹','🥀','🌸'];
  function dropRose(){
@@ -349,7 +350,6 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
   if(ids.minutes)ids.minutes.textContent=pad(minutes);
   if(ids.seconds)ids.seconds.textContent=pad(seconds);
  }
- if(Date.now()>=target){gate.remove();return;}
  document.body.classList.add('midnight-locked');tick();timer=setInterval(tick,250);
 })();
 
@@ -360,9 +360,10 @@ if('IntersectionObserver' in window){
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.style.background=link.getAttribute('href')==='#'+entry.target.id?'#f4d79a25':'transparent')}}),{threshold:.45});
 sections.forEach(section=>observer.observe(section));
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.chapter').forEach(section=>revealObserver.observe(section));
+
+}else{document.querySelectorAll('.chapter').forEach(section=>section.classList.add('is-visible'));}
 const intro=document.getElementById('intro');const start=document.getElementById('startFlight');
-if(start&&intro){start.addEventListener('click',()=>{intro.classList.add('departed');setTimeout(()=>{intro.remove();document.getElementById('visa').scrollIntoView({behavior:'smooth'});},1250);});}
-}
+if(start&&intro){start.addEventListener('click',()=>{intro.classList.add('departed');setTimeout(()=>{intro.remove();const destination=document.getElementById('visa');if(destination)destination.scrollIntoView({behavior:'smooth'});},1250);});}
 
 
 const firstPhoto=document.getElementById('firstDatePhoto');const photoOpen=document.getElementById('openPhoto');const photoBox=document.getElementById('photoLightbox');const lightPhoto=document.getElementById('lightboxPhoto');const photoClose=document.getElementById('closePhoto');if(firstPhoto){firstPhoto.addEventListener('error',()=>{firstPhoto.alt='Photo could not load. Please resend the original image.';firstPhoto.style.display='none';const note=document.createElement('p');note.textContent='PHOTO COULD NOT LOAD — PLEASE RESEND THE ORIGINAL PHOTO';note.style.cssText='padding:50px 12px;color:#563d58;font:12px DM Sans;letter-spacing:.1em';firstPhoto.parentNode.insertBefore(note,firstPhoto.nextSibling);});}if(photoOpen&&photoBox&&firstPhoto&&lightPhoto){photoOpen.addEventListener('click',()=>{lightPhoto.src=firstPhoto.src;photoBox.classList.add('open');});firstPhoto.addEventListener('click',()=>photoOpen.click());}if(photoClose&&photoBox){photoClose.addEventListener('click',()=>photoBox.classList.remove('open'));photoBox.addEventListener('click',e=>{if(e.target===photoBox)photoBox.classList.remove('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')photoBox.classList.remove('open');});}
@@ -370,7 +371,7 @@ const precheck=document.getElementById('scanDocs');const precheckResult=document
 const ticketScan=document.getElementById('scanTicket');const ticketResult=document.getElementById('ticketResult');if(ticketScan&&ticketResult){ticketScan.addEventListener('click',()=>{ticketScan.disabled=true;ticketScan.textContent='PASS ACCEPTED ✓';ticketResult.textContent='BOARDING PASS VALID · GATE LOVE · SEATS 01A / 01B';ticketResult.classList.add('scanned');});}
 const memoryModal=document.getElementById('memoryModal');const memoryTitle=document.getElementById('memoryTitle');const memoryText=document.getElementById('memoryText');const closeMemory=document.getElementById('closeMemory');document.querySelectorAll('[data-memory]').forEach((tile,index)=>tile.addEventListener('click',()=>{memoryTitle.textContent=['Coffee dates','Late-night talks','Our photo album','New places'][index]||'A little memory';memoryText.textContent=tile.getAttribute('data-memory');memoryModal.classList.add('open');}));if(closeMemory&&memoryModal){closeMemory.addEventListener('click',()=>memoryModal.classList.remove('open'));memoryModal.addEventListener('click',e=>{if(e.target===memoryModal)memoryModal.classList.remove('open')});}
 
-const progressFill=document.getElementById('journeyProgressFill');const chapterCounter=document.getElementById('chapterCounter');const pageSections=[...document.querySelectorAll('.page')];const backTop=document.getElementById('backToTop');
+const progressFill=document.getElementById('journeyProgressFill');const chapterCounter=document.getElementById('chapterCounter');const pageSections=[...document.querySelectorAll('.page.chapter:not(.castle-page)')];const backTop=document.getElementById('backToTop');
 function updateJourney(){const maxScroll=document.documentElement.scrollHeight-window.innerHeight;const pct=maxScroll>0?Math.min(100,Math.max(0,window.scrollY/maxScroll*100)):0;if(progressFill)progressFill.style.width=pct+'%';let active=0;let best=Infinity;pageSections.forEach((section,index)=>{const distance=Math.abs(section.getBoundingClientRect().top-window.innerHeight*.35);if(distance<best){best=distance;active=index;}});if(chapterCounter)chapterCounter.textContent='CHAPTER '+String(active+1).padStart(2,'0')+' / '+String(document.querySelectorAll('.page.chapter:not(.castle-page)').length).padStart(2,'0');if(backTop)backTop.style.opacity=window.scrollY>500?'1':'.45';}
 window.addEventListener('scroll',updateJourney,{passive:true});window.addEventListener('resize',updateJourney);updateJourney();if(backTop)backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 let fxEnabled=false;let audioContext=null;const fxButton=document.getElementById('soundFxToggle');if(fxButton){fxButton.addEventListener('click',()=>{fxEnabled=!fxEnabled;fxButton.setAttribute('aria-pressed',String(fxEnabled));fxButton.textContent='SOUND FX: '+(fxEnabled?'ON':'OFF');if(fxEnabled)playTinyChime();});}
