@@ -415,6 +415,15 @@ body.journey-started{--cinematic-glow:#f4d79a}
  #midnightLock .countdown-frame{backdrop-filter:none;-webkit-backdrop-filter:none}
  #midnightLock .lock-sky-glow{display:none}
 }
+/* Stable private-surprise emblem: remove pulsing/blinking and keep a calm gold accent. */
+#midnightLock .lock-emblem,
+#midnightLock.lock-final-count .lock-emblem{
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+  opacity:1!important;
+  text-shadow:0 0 12px #f4d79a55!important;
+}
 /* Do not restart the finale flash every time the last chapter re-enters view. */
 </style>
 </head><body class="journey-started">
