@@ -363,7 +363,7 @@ body.journey-started{--cinematic-glow:#f4d79a}
 /* Photographic rose-petal overlay: use a real transparent PNG asset, not emoji or drawn SVG. */
 .rose-rain{perspective:1000px;}
 .rose-rain .falling-rose{top:-150px;width:var(--flower-size);height:var(--flower-size);font-size:0;display:block;opacity:0;filter:drop-shadow(0 8px 10px #10081788);animation:photoPetalFall var(--duration) linear forwards;transform-style:preserve-3d;}
-.rose-rain .real-rose-photo{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;animation:photoPetalTurn 2.7s ease-in-out infinite alternate;}
+.rose-rain .real-rose-photo{display:block;width:100%;height:100%;object-fit:contain;background:transparent;mix-blend-mode:multiply;filter:brightness(1.12) saturate(1.22);user-select:none;pointer-events:none;animation:photoPetalTurn 2.7s ease-in-out infinite alternate;}
 @keyframes photoPetalFall{0%{transform:translate3d(0,-12vh,0) rotateZ(0) scale(.72);opacity:0}8%{opacity:var(--opacity)}32%{transform:translate3d(calc(var(--drift)*.45),32vh,0) rotateZ(125deg) scale(1)}66%{transform:translate3d(var(--drift),72vh,0) rotateZ(265deg) scale(.92)}100%{transform:translate3d(calc(var(--drift)*-.5),118vh,0) rotateZ(420deg) scale(.78);opacity:0}}
 @keyframes photoPetalTurn{from{transform:rotateY(-28deg) rotateX(8deg)}to{transform:rotateY(30deg) rotateX(-10deg)}}
 @media(prefers-reduced-motion:reduce){.rose-rain .falling-rose,.rose-rain .real-rose-photo{animation:none}}
