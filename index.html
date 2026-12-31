@@ -2,76 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b1b">
-<title>For Zoya — Happy New Year</title>
+<meta name="theme-color" content="#100d24">
+<title>Rayyan & Zoya — A New Year in the Clouds</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
-:root{--gold:#f2d49a;--rose:#f0b8ca;--cream:#fff4e5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#100b1b;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
-#fireworks{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#38213c 0,#160e24 52%,#080711 100%);transition:opacity 1.5s}
-#fireworks.fade{opacity:0}
-#fireworks canvas{width:100%;height:100%;display:block}
-.intro{position:fixed;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none;transition:opacity 1.3s}.intro.hide{opacity:0}
-.intro-content{opacity:0;transform:translateY(28px);animation:rise 1.6s ease 3.4s forwards}
-.eyebrow{font:10px 'DM Sans',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(54px,12vw,118px);font-weight:400;line-height:.85;margin:22px 0;color:#fff0d1;text-shadow:0 0 35px #f2d49a77,0 0 90px #ec9dbb55}
-.intro p{font-size:clamp(19px,3vw,27px);font-style:italic;color:#e8d2d0}
-@keyframes rise{to{opacity:1;transform:none}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--gold:#f7d99b;--pink:#f4b9d0;--ink:#100d24;--cream:#fff5e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;transition:opacity 2s}#sky.off{opacity:0}
+.hero{height:100svh;min-height:650px;position:relative;overflow:hidden;background:linear-gradient(#151633 0%,#4c477b 45%,#d28eaa 100%);display:grid;place-items:center}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#f8dca6 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,35px 42px;opacity:.55}
+.moon{position:absolute;width:95px;height:95px;border-radius:50%;background:#fff0cf;box-shadow:0 0 45px #fff0cf99;right:12%;top:12%}
+.cloud{position:absolute;background:#fff1ed;border-radius:100px;filter:drop-shadow(0 12px 15px #29204422);opacity:.88}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:55%;height:150%;left:15%;bottom:10%}.cloud:after{width:42%;height:120%;right:13%;bottom:8%}
+.c1{width:270px;height:75px;left:-40px;top:30%}.c2{width:330px;height:90px;right:-75px;top:43%}.c3{width:390px;height:100px;left:5%;bottom:10%;opacity:.65}.c4{width:300px;height:80px;right:0;bottom:18%;opacity:.7}
+.hero-title{position:absolute;top:7%;z-index:5;text-align:center;width:100%;padding:0 16px;opacity:0;animation:titleIn 1.8s 7s forwards}
+.kicker{font:10px 'DM Sans',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#ffe6b8}
+.hero-title h1{font-size:clamp(40px,8vw,82px);line-height:.92;font-weight:400;margin:15px 0;color:#fff3df;text-shadow:0 0 30px #f5d79b}
+.hero-title p{font-size:clamp(17px,3vw,23px);font-style:italic;margin:0;color:#fff0e9}
+@keyframes titleIn{to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(25px)}}
+.balloon-flight{position:absolute;z-index:4;width:min(380px,78vw);left:50%;top:53%;transform:translate(-50%,-50%);animation:floatUp 12s cubic-bezier(.42,0,.25,1) 1.5s forwards}
+@keyframes floatUp{0%{top:58%;transform:translate(-50%,-50%) rotate(-2deg)}25%{top:42%;transform:translate(-50%,-50%) rotate(2deg)}55%{top:25%;transform:translate(-50%,-50%) rotate(-1deg)}100%{top:13%;transform:translate(-50%,-50%) rotate(1deg)}}
+.balloon-svg{width:100%;overflow:visible;filter:drop-shadow(0 20px 20px #17102e55)}
+.basket-people{animation:sway 3s ease-in-out infinite alternate;transform-origin:50% 20%}@keyframes sway{to{transform:rotate(2deg)}}
+.cloud-letter{position:absolute;z-index:6;top:42%;left:50%;width:min(650px,88vw);transform:translate(-50%,25px);text-align:center;opacity:0;animation:cloudNote 2s 12s forwards}
+@keyframes cloudNote{to{opacity:1;transform:translate(-50%,0)}}
+.cloud-letter .note{display:inline-block;padding:23px 34px;border-radius:28px;background:linear-gradient(135deg,#fffdf7ee,#f9e7e5e8);box-shadow:0 15px 55px #17102e55;color:#68445e;font-size:clamp(22px,4vw,34px);font-style:italic;line-height:1.2;position:relative}
+.cloud-letter .note:before,.cloud-letter .note:after{content:"";position:absolute;background:#fffaf5;border-radius:50%;z-index:-1}.cloud-letter .note:before{width:100px;height:70px;left:12%;top:-25px}.cloud-letter .note:after{width:120px;height:75px;right:10%;top:-28px}
+.cloud-letter small{display:block;font:9px 'DM Sans';letter-spacing:.3em;margin-top:13px;color:#ffe9d0}
+.scroll-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:9px 'DM Sans';letter-spacing:.3em;color:#fff0df;opacity:0;animation:fadeIn 1s 18s forwards}@keyframes fadeIn{to{opacity:.8}}
 main{position:relative;z-index:2}
-section{min-height:100svh;padding:100px 20px;display:grid;place-items:center;text-align:center}
-#letter-section{background:radial-gradient(ellipse at center,#633b52,#21172c 68%,#100b1b);opacity:0;transform:translateY(30px);transition:opacity 1.2s,transform 1.2s}
-#letter-section.show{opacity:1;transform:none}
-.wrap{width:min(760px,100%);margin:auto}
-h2{font-size:clamp(43px,9vw,82px);font-weight:400;line-height:.95;color:#fff0d1;text-shadow:0 0 28px #e8bd8155;margin:18px 0 28px}
-.letter{background:linear-gradient(145deg,#f8ebd8,#e9d5bd);color:#44303c;text-align:left;padding:clamp(26px,6vw,58px);box-shadow:0 24px 90px #0008;border:1px solid #f2d49a;line-height:1.65;font-size:clamp(20px,3vw,25px);opacity:0;transform:rotateX(-12deg) translateY(30px);transform-origin:top;transition:all 1.4s .3s}
-#letter-section.show .letter{opacity:1;transform:none}
-#photos-section{background:radial-gradient(ellipse at 50% 10%,#594052,#171120 68%,#0d0915);display:block}
-.photo-wrap{max-width:980px;margin:auto}
-.photo-intro{font-size:21px;color:#dfc9c5;font-style:italic}
-.photos{display:grid;grid-template-columns:1fr;gap:26px;max-width:620px;margin:45px auto}
-.photo-card{border:1px solid #d9b87988;padding:12px;background:#fff9ed0b;box-shadow:0 18px 60px #0006;opacity:0;transform:translateY(35px) scale(.97);transition:opacity .8s,transform .8s}
+#gallery{padding:110px 20px 120px;background:radial-gradient(ellipse at 50% 0%,#594266,#1b1630 55%,#0d0b1a);position:relative;overflow:hidden}
+#gallery:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 9%,#f5d99b08 9.1% 9.2%)}
+.gallery-wrap{width:min(1050px,100%);margin:auto;text-align:center;position:relative}
+h2{font-size:clamp(44px,8vw,82px);font-weight:400;line-height:.95;color:#fff0d1;text-shadow:0 0 28px #e8bd8155;margin:18px 0}
+.sub{font-size:22px;font-style:italic;color:#e7ccd9;margin:16px 0 45px}
+.photos{display:grid;grid-template-columns:1fr;gap:28px;max-width:850px;margin:0 auto 40px}
+.photo-card{padding:12px;border:1px solid #e5c88d88;background:linear-gradient(145deg,#ffffff13,#ffffff05);box-shadow:0 18px 60px #0007;opacity:0;transform:translateY(40px) scale(.97);transition:opacity 1s,transform 1s;position:relative}
+.photo-card:after{content:"";position:absolute;inset:-5px;border:1px solid #f6d99b33;pointer-events:none}
 .photo-card.show{opacity:1;transform:none}
-.photo-frame{aspect-ratio:4/3;background:linear-gradient(135deg,#72505c,#211827);display:grid;place-items:center;overflow:hidden;color:#f2d49a;font-size:22px;font-style:italic}
+.photo-frame{aspect-ratio:4/3;background:linear-gradient(135deg,#795c78,#29213d);display:grid;place-items:center;overflow:hidden;color:#f8d99d;font-size:22px;font-style:italic}
 .photo-frame img{width:100%;height:100%;object-fit:cover}
-.photo-card h3{font-weight:400;font-size:28px;margin:14px 4px 4px;color:#fff0d1}
-.photo-card small{font:9px 'DM Sans',sans-serif;letter-spacing:.3em;color:#d8b979}
-button,.upload-label{display:inline-block;border:1px solid #e8c98d;background:linear-gradient(135deg,#f8e3aa,#bd8b4d);color:#241520;border-radius:99px;padding:14px 23px;font:10px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-input{display:none}
-#ending{min-height:75svh;background:radial-gradient(ellipse at center,#74445a,#171020 70%);overflow:hidden}
-#ending h2{font-size:clamp(58px,13vw,125px);animation:glow 2s ease-in-out infinite alternate}
-@keyframes glow{to{text-shadow:0 0 25px white,0 0 75px #f2d49a,0 0 120px #f2a9c2}}
-footer{text-align:center;padding:24px;color:#cdb58d;font:9px 'DM Sans';letter-spacing:.25em}
-@media(min-width:700px){.photos{grid-template-columns:1fr 1fr}.photo-card:nth-child(odd){transform:translateY(35px) rotate(-1deg)}.photo-card:nth-child(even){transform:translateY(35px) rotate(1deg)}.photo-card.show:nth-child(odd),.photo-card.show:nth-child(even){transform:none}}
+.photo-card h3{font-weight:400;font-size:29px;margin:14px 4px 4px;color:#fff0d1}.photo-card small{font:9px 'DM Sans';letter-spacing:.3em;color:#d8b979}
+.upload-label{display:inline-block;border:1px solid #e8c98d;background:linear-gradient(135deg,#f8e3aa,#bd8b4d);color:#241520;border-radius:99px;padding:15px 25px;font:10px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;cursor:pointer}input{display:none}
+#finale{min-height:85svh;display:grid;place-items:center;text-align:center;padding:100px 20px;background:radial-gradient(ellipse at center,#8a526b,#261a39 65%,#100d24);position:relative;overflow:hidden}
+#finale:before,#finale:after{content:"";position:absolute;top:-20%;height:140%;width:2px;background:linear-gradient(transparent,#f6d99b99,transparent);box-shadow:0 0 28px #f6d99b;animation:beam 4s ease-in-out infinite alternate}#finale:before{left:14%}#finale:after{right:14%;animation-delay:1s}@keyframes beam{to{opacity:.2;transform:translateY(30px)}}
+#finale h2{font-size:clamp(55px,13vw,125px);animation:glow 2s ease-in-out infinite alternate}@keyframes glow{to{text-shadow:0 0 25px white,0 0 75px #f2d49a,0 0 120px #f2a9c2}}
+footer{text-align:center;padding:24px;color:#cdb58d;background:#100d24;font:9px 'DM Sans';letter-spacing:.25em}
+@media(min-width:700px){.photos{grid-template-columns:1fr 1fr}.photo-card:nth-child(odd){transform:translateY(40px) rotate(-1deg)}.photo-card:nth-child(even){transform:translateY(40px) rotate(1deg)}.photo-card.show{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="fireworks"><canvas id="sky"></canvas></div>
-<div class="intro"><div class="intro-content"><div class="eyebrow">A new chapter begins</div><h1>Happy New Year<br>Zoya</h1><p>May every beautiful thing find its way to you.</p></div></div>
+<canvas id="sky"></canvas>
+<header class="hero">
+<div class="stars"></div><div class="moon"></div>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+<div class="hero-title"><div class="kicker">A little journey above the clouds</div><h1>Happy New Year<br>My Zoya</h1><p>Two hearts, one beautiful journey.</p></div>
+<div class="balloon-flight" aria-label="A hot air balloon carrying two people">
+<svg class="balloon-svg" viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="bal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe7a9"/><stop offset=".48" stop-color="#d98e9e"/><stop offset="1" stop-color="#75466f"/></linearGradient><linearGradient id="basket" x2="0" y2="1"><stop stop-color="#c58a54"/><stop offset="1" stop-color="#70452e"/></linearGradient></defs>
+<path d="M180 15C82 15 28 88 38 170c7 59 65 117 105 147h74c40-30 98-88 105-147C332 88 278 15 180 15Z" fill="url(#bal)" stroke="#fbe0ac" stroke-width="4"/>
+<path d="M180 18V317M105 35l75 282M255 35l-75 282M42 164h276" stroke="#ffe8bf" stroke-width="3" opacity=".65"/>
+<path d="M140 317l-15 30M220 317l15 30" stroke="#f7d99b" stroke-width="4"/>
+<path d="M125 345h110l-12 83h-86Z" fill="url(#basket)" stroke="#f5d39a" stroke-width="4"/>
+<path d="M133 357h94M130 377h100M127 398h106" stroke="#edc18a" stroke-width="3" opacity=".65"/>
+<g class="basket-people">
+<circle cx="158" cy="315" r="18" fill="#c98b67"/><path d="M140 314q18-27 36 0v7h-36Z" fill="#30213b"/><path d="M143 337q15-15 30 0l8 25h-46Z" fill="#f5c5d2"/>
+<circle cx="204" cy="315" r="18" fill="#b9795e"/><path d="M185 313q18-30 38 0v8h-38Z" fill="#39253d"/><path d="M189 337q15-15 30 0l8 25h-46Z" fill="#e7c18c"/>
+<path d="M151 314q7 7 14 0M197 314q7 7 14 0" fill="none" stroke="#573b40" stroke-width="2" stroke-linecap="round"/>
+</g>
+<path d="M147 428h66" stroke="#f7d99b" stroke-width="5" stroke-linecap="round"/>
+<path d="M180 440v16" stroke="#f7d99b" stroke-width="2"/><path d="M173 456q7 9 14 0" fill="none" stroke="#f7d99b" stroke-width="2"/>
+</svg></div>
+<div class="cloud-letter"><div class="note">“Zoya, with you even the sky feels like home. Here's to all the memories we'll make.”<small>— YOUR RAYYAN ♡</small></div></div>
+<div class="scroll-hint">SCROLL DOWN TO OUR MEMORIES ↓</div>
+</header>
 <main>
-<section id="letter-section"><div class="wrap"><div class="eyebrow">A letter from Rayyan</div><h2>Before the year begins…</h2><article class="letter">
-<p>My dearest Zoya,</p>
-<p>I wanted the first moments of this new year to remind you how special you are to me. Thank you for bringing warmth, laughter and so many lovely moments into my life.</p>
-<p>I hope this year gives you countless reasons to smile. May we keep making memories, learning, growing and choosing kindness with each other.</p>
-<p>Whatever this year brings, I hope it becomes another beautiful chapter in our story.</p>
-<p>With all my love,<br><strong>Rayyan ❤️</strong></p>
-</article></div></section>
-<section id="photos-section"><div class="photo-wrap"><div class="eyebrow">One moment at a time</div><h2>Our little memories</h2><p class="photo-intro">Every picture, a page in our story.</p><div class="photos" id="photos"></div><label class="upload-label" for="photoFiles">＋ Add our photographs</label><input id="photoFiles" type="file" accept="image/*" multiple></div></section>
-<section id="ending"><div><div class="eyebrow">To all the days still waiting for us</div><h2>I LOVE YOU</h2><p class="eyebrow">RAYYAN × ZOYA · 2027</p></div></section>
+<section id="gallery"><div class="gallery-wrap"><div class="kicker">A gallery of us</div><h2>Our little memories</h2><p class="sub">Every picture is a moment I want to keep close.</p><div class="photos" id="photos"></div><label class="upload-label" for="photoFiles">＋ Add our photographs</label><input id="photoFiles" type="file" accept="image/*" multiple></div></section>
+<section id="finale"><div><div class="kicker">To every tomorrow with you</div><h2>I LOVE YOU</h2><p class="kicker">RAYYAN × ZOYA · 2027</p></div></section>
 </main><footer>MADE WITH LOVE · FOR ZOYA</footer>
 <script>
-const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,particles=[],rockets=[],started=performance.now();
+(function(){
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W=0,H=0,parts=[],rockets=[],last=0,stop=false;
 function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}addEventListener('resize',resize);resize();
-function burst(x,y){const hue=[38,345,18,280,48][Math.floor(Math.random()*5)];for(let i=0;i<95;i++){const a=Math.PI*2*i/95+Math.random()*.08,s=1.1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*45,max:110,hue,size:1+Math.random()*2})}}
-function launch(){rockets.push({x:W*(.12+Math.random()*.76),y:H+10,target:H*(.12+Math.random()*.48),speed:5+Math.random()*3})}
-let lastLaunch=0;function frame(t){ctx.fillStyle='rgba(8,7,17,.22)';ctx.fillRect(0,0,W,H);if(t-lastLaunch>430){launch();lastLaunch=t}for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.speed;ctx.fillStyle='#ffe8ba';ctx.fillRect(r.x,r.y,2,9);if(r.y<r.target){burst(r.x,r.y);rockets.splice(i,1)}}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.vy*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 90% 75%)';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-setTimeout(()=>{document.getElementById('fireworks').classList.add('fade')},7200);
-const letter=document.getElementById('letter-section'),photosSection=document.getElementById('photos-section');
-setTimeout(()=>document.querySelector('.intro').classList.add('hide'),11200);
-setTimeout(()=>letter.classList.add('show'),12400);
-const photos=document.getElementById('photos');const placeholders=['Our First Date ✦','A favourite moment ✧','A day to remember ♡','More memories to come'];
-function addCard(src,title,index){const card=document.createElement('article');card.className='photo-card';const frame=document.createElement('div');frame.className='photo-frame';if(src){const img=document.createElement('img');img.src=src;img.alt=title;frame.append(img)}else frame.textContent=title;const h=document.createElement('h3');h.textContent=title;const small=document.createElement('small');small.textContent='A MOMENT TO KEEP';card.append(frame,h,small);photos.append(card);card.dataset.order=index}
-placeholders.forEach((p,i)=>addCard('',p,i));
-document.getElementById('photoFiles').addEventListener('change',e=>{photos.innerHTML='';Array.from(e.target.files).forEach((f,i)=>addCard(URL.createObjectURL(f),i===0?'Our First Date':'A beautiful memory',i))});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);if(e.target===photosSection){Array.from(photos.children).forEach((card,i)=>setTimeout(()=>card.classList.add('show'),i*850))}}}),{threshold:.2});observer.observe(letter);observer.observe(photosSection);
+function burst(x,y){const hue=[38,345,18,280,48][Math.floor(Math.random()*5)];for(let i=0;i<75;i++){const a=Math.PI*2*i/75+Math.random()*.12,s=1+Math.random()*3.6;parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*35,max:100,hue:hue,size:1+Math.random()*2})}}
+function frame(t){if(!stop){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(10,8,24,.18)';ctx.fillRect(0,0,W,H);if(t-last>650){rockets.push({x:W*(.1+Math.random()*.8),y:H+5,target:H*(.12+Math.random()*.4),speed:5+Math.random()*3});last=t}for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.speed;ctx.fillStyle='#ffe9c5';ctx.fillRect(r.x,r.y,2,9);if(r.y<r.target){burst(r.x,r.y);rockets.splice(i,1)}}for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.986;p.vy*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 95% 78%)';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)parts.splice(i,1)}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}}
+requestAnimationFrame(frame);
+setTimeout(()=>{document.getElementById('sky').classList.add('off');setTimeout(()=>{stop=true;ctx.clearRect(0,0,W,H)},2200)},19000);
+const photos=document.getElementById('photos');
+const labels=['Our First Date ✦','A favourite moment ✧','A day to remember ♡','More memories to come'];
+function card(src,title){const el=document.createElement('article');el.className='photo-card';const frame=document.createElement('div');frame.className='photo-frame';if(src){const img=document.createElement('img');img.src=src;img.alt=title;frame.appendChild(img)}else frame.textContent='Add your photo';const h=document.createElement('h3');h.textContent=title;const s=document.createElement('small');s.textContent='A MOMENT TO KEEP';el.append(frame,h,s);photos.appendChild(el)}
+labels.forEach(x=>card('',x));
+document.getElementById('photoFiles').addEventListener('change',e=>{photos.innerHTML='';Array.from(e.target.files).forEach((file,i)=>card(URL.createObjectURL(file),i===0?'Our First Date':'A beautiful memory'))});
+const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){Array.from(photos.children).forEach((el,i)=>setTimeout(()=>el.classList.add('show'),i*500));io.disconnect()}}),{threshold:.15});io.observe(document.getElementById('gallery'));
+})();
 </script>
 </body></html>
