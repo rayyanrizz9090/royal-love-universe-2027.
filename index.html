@@ -8,7 +8,8 @@
 :root{--gold:#e9c985;--cream:#fff3dc;--rose:#eab5c4;--bg:#090812}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 65%,#684534 0,#251725 45%,#080710 100%);transition:opacity 1s,visibility 1s}
-#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{max-width:760px}.eyebrow,.kicker{font:10px 'DM Sans',sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+body:has(#journey:target) #intro{opacity:0;visibility:hidden;pointer-events:none}.begin-link{display:inline-block;font:10px "DM Sans",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#1b1014;background:linear-gradient(135deg,#f8e3aa,#bd8b4d);border:0;border-radius:99px;padding:14px 21px;text-decoration:none;cursor:pointer;box-shadow:0 8px 35px #d8ac6640}.intro-inner{max-width:760px}.eyebrow,.kicker{font:10px 'DM Sans',sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
 h1{font-size:clamp(48px,10vw,100px);font-weight:400;line-height:.9;margin:24px 0;color:#fff0d0;text-shadow:0 0 45px #e4bd7a55}#intro p{font-size:21px;color:#d9c4b3;font-style:italic}
 button{font:10px 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#1b1014;background:linear-gradient(135deg,#f8e3aa,#bd8b4d);border:0;border-radius:99px;padding:14px 21px;cursor:pointer;box-shadow:0 8px 35px #d8ac6640}
 #nav{position:fixed;z-index:12;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:7px;border:1px solid #e7c77d44;border-radius:99px;background:#100d18bb;backdrop-filter:blur(15px)}
@@ -52,7 +53,7 @@ input[type=file]{display:none}
 </head>
 <body>
 <div id="openingFireworks" aria-hidden="true"></div>
-<div id="intro"><div class="intro-inner"><div class="eyebrow">A world made of our moments</div><h1>Our story,<br>our forever.</h1><p>For Zoya — with love, from Rayyan.</p><button id="enter" type="button" onclick="beginJourney()">Begin our journey ✦</button></div></div>
+<div id="intro"><div class="intro-inner"><div class="eyebrow">A world made of our moments</div><h1>Our story,<br>our forever.</h1><p>For Zoya — with love, from Rayyan.</p><a id="enter" class="begin-link" href="#journey">Begin our journey ✦</a></div></div>
 <button id="musicToggle">♫ Add music</button><input id="musicFile" type="file" accept="audio/*">
 <main>
 <section id="journey"><div id="world"><canvas id="scene"></canvas><div class="scene-vignette"></div><div class="hud"><div class="kicker" id="chapter">A ROYAL BEGINNING</div><h2 id="sceneTitle">A walk through our little universe</h2><p id="sceneSub">Scroll gently to travel from the palace to the clouds.</p></div><div class="scrollhint">SCROLL TO CONTINUE ↓</div></div></section>
