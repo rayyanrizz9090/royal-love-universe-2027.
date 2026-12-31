@@ -1,147 +1,103 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111027">
-<title>2026 → 2027 | Rayyan & Zoya</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f2b"><title>Forever Visa · Rayyan & Zoya</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
-:root{--gold:#f6d99b;--rose:#efb6cc;--ink:#111027;--cream:#fff4e5}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--ink);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;transition:opacity 2s}#sky.off{opacity:0}
-nav{position:fixed;z-index:30;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:8px 12px;border:1px solid #f4d99b55;border-radius:40px;background:#100d24a8;backdrop-filter:blur(14px)}nav a{color:#ffedcf;text-decoration:none;font:8px 'DM Sans';letter-spacing:.12em;padding:8px 10px;border-radius:30px}nav a:hover{background:#f6d99b33}
-.page{min-height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;padding:100px 22px;scroll-snap-align:start}
-.kicker{font:10px 'DM Sans';letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
-h1,h2{font-weight:400;line-height:.95;color:#fff1d6;text-shadow:0 0 30px #f4d59b55;margin:18px 0}
-h1{font-size:clamp(46px,9vw,100px)}h2{font-size:clamp(42px,8vw,82px)}
-.copy{font-size:clamp(20px,3vw,27px);line-height:1.55;color:#f4dfe3}
-.hero{height:100svh;min-height:700px;padding:0;background:linear-gradient(#10142f 0%,#42466f 43%,#d58e9d 100%)}
-.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#f8dca6 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,35px 42px;opacity:.65}
-.moon{position:absolute;width:90px;height:90px;border-radius:50%;background:#fff0ce;box-shadow:0 0 55px #fff0cfaa;right:12%;top:14%}
-.cloud{position:absolute;background:#fff2ef;border-radius:100px;filter:drop-shadow(0 12px 18px #17102e30);opacity:.9}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:55%;height:150%;left:15%;bottom:10%}.cloud:after{width:42%;height:120%;right:13%;bottom:8%}
-.c1{width:280px;height:75px;left:-50px;top:30%}.c2{width:330px;height:90px;right:-70px;top:42%}.c3{width:390px;height:100px;left:3%;bottom:10%;opacity:.68}.c4{width:300px;height:80px;right:0;bottom:17%;opacity:.7}
-.hero-title{position:absolute;z-index:6;top:8%;width:100%;padding:0 16px;text-align:center;opacity:0;animation:titleIn 1.7s 8s forwards}.hero-title h1{font-size:clamp(42px,8vw,90px);margin:14px 0}.hero-title p{font-size:22px;font-style:italic;margin:0}
-@keyframes titleIn{to{opacity:1;transform:none}from{opacity:0;transform:translateY(24px)}}
-.balloon-flight{position:absolute;z-index:5;width:min(450px,92vw);left:50%;top:54%;transform:translate(-50%,-50%);animation:ascend 13s cubic-bezier(.4,0,.2,1) 1s forwards}
-@keyframes ascend{0%{top:58%;transform:translate(-50%,-50%) rotate(-2deg)}30%{top:43%;transform:translate(-50%,-50%) rotate(2deg)}65%{top:26%;transform:translate(-50%,-50%) rotate(-1deg)}100%{top:17%;transform:translate(-50%,-50%) rotate(1deg)}}
-.balloon-svg{width:100%;overflow:visible;filter:drop-shadow(0 28px 25px #17102e66)}.basket-people{animation:sway 3s ease-in-out infinite alternate;transform-origin:50% 20%}@keyframes sway{to{transform:rotate(2deg)}}
-.cloud-letter{position:absolute;z-index:8;top:43%;left:50%;width:min(670px,90vw);transform:translate(-50%,20px);text-align:center;opacity:0;animation:noteIn 2s 13s forwards}@keyframes noteIn{to{opacity:1;transform:translate(-50%,0)}}
-.note{display:inline-block;padding:22px 30px;border-radius:35px;background:linear-gradient(135deg,#fffdf8f2,#f8e7e9f0);box-shadow:0 20px 65px #1a143855;color:#68445e;font-size:clamp(22px,4vw,34px);font-style:italic;line-height:1.2;position:relative}.note small{display:block;font:9px 'DM Sans';letter-spacing:.3em;margin-top:13px;color:#9a6a77}
-.scroll-hint{position:absolute;bottom:24px;z-index:8;font:9px 'DM Sans';letter-spacing:.3em;color:#fff;opacity:0;animation:show 1s 19s forwards}@keyframes show{to{opacity:.85}}
-#letter{background:radial-gradient(ellipse at 50% 35%,#81546d,#302443 58%,#121026)}.letter-card{width:min(760px,100%);padding:clamp(28px,6vw,65px);background:linear-gradient(145deg,#fff4e4,#e8d4c4);color:#483344;box-shadow:0 30px 90px #0008;border:1px solid #f5d69c;line-height:1.65;font-size:clamp(20px,3vw,25px);transform:rotate(-1deg)}.letter-card p{margin:0 0 18px}
-#gallery{background:radial-gradient(ellipse at 50% 0%,#674968,#211a36 60%,#100e21)}.wide{width:min(1050px,100%);text-align:center}.sub{font-size:22px;font-style:italic;color:#e7ccd9;margin:15px 0 38px}
-.photos{display:grid;grid-template-columns:1fr;gap:24px;max-width:900px;margin:0 auto 34px}.photo-card{padding:12px;border:1px solid #e5c88d88;background:#ffffff0b;box-shadow:0 18px 60px #0007;opacity:0;transform:translateY(35px) scale(.97);transition:opacity .9s,transform .9s}.photo-card.show{opacity:1;transform:none}.photo-frame{aspect-ratio:4/3;background:linear-gradient(135deg,#795c78,#29213d);display:grid;place-items:center;overflow:hidden;color:#f8d99d;font-size:22px;font-style:italic}.photo-frame img{width:100%;height:100%;object-fit:cover}.photo-card h3{font-weight:400;font-size:28px;margin:13px 4px 4px;color:#fff0d1}.photo-card small{font:9px 'DM Sans';letter-spacing:.3em;color:#d8b979}
-.upload-label{display:inline-block;border:1px solid #e8c98d;background:linear-gradient(135deg,#f8e3aa,#bd8b4d);color:#241520;border-radius:99px;padding:15px 25px;font:10px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;cursor:pointer}input{display:none}
-#wishes{background:linear-gradient(150deg,#26345a,#81546c 65%,#e5a58e)}.wish-grid{width:min(900px,100%);display:grid;grid-template-columns:1fr;gap:16px;margin-top:32px}.wish{padding:25px;border:1px solid #ffe2b688;background:#fff1e51c;backdrop-filter:blur(8px);font-size:25px;font-style:italic;box-shadow:0 12px 30px #20132c33}
-#timeline{background:radial-gradient(ellipse at center,#33335e,#15132d 70%)}.timeline{width:min(700px,100%);margin:28px auto 0;text-align:left;border-left:1px solid #f5d99a88;padding-left:30px}.moment{position:relative;margin:0 0 28px;padding:0 0 4px}.moment:before{content:"";position:absolute;left:-37px;top:9px;width:13px;height:13px;border-radius:50%;background:#f5d99a;box-shadow:0 0 20px #f5d99a}.moment h3{font-size:29px;font-weight:500;color:#f8dfac;margin:0}.moment p{font-size:20px;color:#e6d7e5;margin:5px 0}
-#promise{background:radial-gradient(ellipse at 50% 35%,#72485e,#251c39 68%,#100e21)}.promise-card{width:min(760px,100%);padding:38px;border:1px solid #f4d69b88;background:#ffffff0c;box-shadow:0 25px 70px #0005}.promise-card p{font-size:clamp(21px,3vw,27px);line-height:1.65}
-#finale{background:radial-gradient(ellipse at center,#9a5d75,#30203f 65%,#100d24);text-align:center}.final-wrap{width:min(900px,100%);text-align:center;position:relative;z-index:2}.hug-scene{width:min(560px,100%);margin:22px auto 8px;position:relative;filter:drop-shadow(0 22px 35px #0008)}.hug-scene svg{width:100%;position:relative;z-index:2;overflow:visible}.halo{position:absolute;inset:8% 12%;border-radius:50%;background:radial-gradient(ellipse,#f6b9d366,#9b65d455 55%,transparent 72%);filter:blur(18px);animation:haloPulse 3s ease-in-out infinite alternate}@keyframes haloPulse{to{transform:scale(1.12);opacity:.65}}.hug-caption{font-size:clamp(20px,3vw,28px);font-style:italic;color:#ffe4cb;margin-top:-8px}.love-title{font-size:clamp(58px,13vw,130px);animation:glow 2s ease-in-out infinite alternate}.final-wrap:before,.final-wrap:after{content:"";position:absolute;top:15%;width:2px;height:65%;background:linear-gradient(transparent,#f6d99b,transparent);box-shadow:0 0 28px #f6d99b;animation:beam 3s ease-in-out infinite alternate}.final-wrap:before{left:1%}.final-wrap:after{right:1%}@keyframes glow{to{text-shadow:0 0 25px white,0 0 75px #f2d49a,0 0 120px #f2a9c2}}
-footer{text-align:center;padding:24px;color:#cdb58d;background:#100d24;font:9px 'DM Sans';letter-spacing:.25em}
-@media(min-width:700px){.photos{grid-template-columns:1fr 1fr}.wish-grid{grid-template-columns:1fr 1fr}.wish:last-child{grid-column:1/-1}}
-@media(max-width:560px){nav{top:8px;gap:0;padding:5px 6px}nav a{font-size:7px;padding:7px 6px}.hero-title{top:12%}.cloud-letter{top:49%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-
-/* Delhi-to-universe cinematic flight */
-#space-journey{background:radial-gradient(ellipse at 50% 65%,#263b68 0%,#10152f 48%,#050711 100%);isolation:isolate}
-#space-journey .space-scene{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 78% 22%,#fff,transparent),radial-gradient(1px 1px at 62% 12%,#ffe4b2,transparent),radial-gradient(1px 1px at 33% 40%,#fff,transparent),radial-gradient(2px 2px at 90% 55%,#fff,transparent),radial-gradient(1px 1px at 18% 65%,#fff,transparent);background-size:190px 170px,230px 210px,170px 190px,210px 180px,250px 230px,190px 210px;animation:starDrift 18s linear infinite}
-@keyframes starDrift{to{background-position:0 -500px,0 -600px,0 -420px,0 -520px,0 -700px,0 -460px}}
-#space-journey .space-heading{position:relative;z-index:5;text-align:center;max-width:800px;align-self:start;margin-top:35px}
-#space-journey .space-heading h2{font-size:clamp(34px,7vw,68px)}
-#space-journey .delhi-ground{position:absolute;bottom:0;left:0;width:100%;height:24%;background:linear-gradient(#202943,#090c19);clip-path:polygon(0 48%,8% 48%,8% 32%,10% 32%,10% 48%,19% 48%,19% 27%,21% 27%,21% 48%,29% 48%,29% 35%,31% 35%,31% 48%,38% 48%,38% 15%,40% 15%,40% 48%,47% 48%,47% 34%,49% 34%,49% 48%,58% 48%,58% 28%,60% 28%,60% 48%,68% 48%,68% 37%,70% 37%,70% 48%,78% 48%,78% 23%,80% 23%,80% 48%,90% 48%,90% 32%,92% 32%,92% 48%,100% 48%,100% 100%,0 100%)}
-#space-journey .india-gate{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);width:100px;height:100px;border:12px solid #b98b64;border-bottom:0;border-radius:48% 48% 0 0;opacity:.8;filter:drop-shadow(0 0 12px #e8b47c)}
-#space-journey .india-gate:after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:65px;border:7px solid #b98b64;border-bottom:0}
-#space-journey .delhi-label{position:absolute;bottom:25%;left:0;width:100%;text-align:center;font:10px 'DM Sans';letter-spacing:.5em;color:#f7d9a4}
-#space-journey .earth{position:absolute;width:min(105vw,850px);aspect-ratio:1;border-radius:50%;bottom:-65%;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 32% 25%,#73c5e9 0 4%,transparent 5%),radial-gradient(ellipse at 35% 40%,#65a978 0 8%,transparent 9%),radial-gradient(ellipse at 65% 52%,#75b87c 0 12%,transparent 13%),radial-gradient(circle at 50% 35%,#2f82c5,#123a7d 60%,#07132d 72%);box-shadow:0 -15px 65px #7ad8ff88,inset -40px -25px 90px #020918;animation:earthDepart 13s ease-in-out 1s forwards}
-@keyframes earthDepart{0%{bottom:-55%;transform:translateX(-50%) scale(1)}55%{bottom:-95%;transform:translateX(-50%) scale(.72)}100%{bottom:-150%;transform:translateX(-50%) scale(.38);opacity:.55}}
-#space-journey .rocket-flight{position:absolute;z-index:4;width:110px;height:220px;left:50%;bottom:14%;transform:translateX(-50%);animation:rocketAscend 13s cubic-bezier(.4,0,.2,1) 1s forwards;filter:drop-shadow(0 0 24px #ffd89a)}
-@keyframes rocketAscend{0%{bottom:14%;transform:translateX(-50%) rotate(0)}28%{bottom:48%;transform:translateX(-50%) rotate(-2deg)}55%{bottom:78%;transform:translateX(-50%) scale(.72)}100%{bottom:120%;transform:translateX(-50%) scale(.35);opacity:0}}
-#space-journey .flame{transform-origin:50% 0;animation:flame  .16s ease-in-out infinite alternate}@keyframes flame{to{transform:scaleY(1.35);opacity:.7}}
-#space-journey .universe-message{position:relative;z-index:6;width:min(850px,94vw);text-align:center;margin-top:120px;opacity:0;animation:universeIn 2.2s 12s forwards}
-@keyframes universeIn{to{opacity:1;transform:translateY(-12px)}}
-#space-journey .universe-message h2{font-size:clamp(32px,7vw,72px);background:linear-gradient(90deg,#fff1cf,#f4b8d0,#b9d8ff,#fff1cf);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:universeShine 5s linear infinite}
-@keyframes universeShine{to{background-position:250% center}}
-#space-journey .universe-message p{font-size:clamp(19px,3vw,27px);line-height:1.55;color:#f4e6ff}
-#space-journey .orbit{position:absolute;width:min(75vw,520px);aspect-ratio:1;border:1px solid #b6c9ff44;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 80px #887bff22}
-#space-journey .planet{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe8b3,#c17db3 42%,#342d75 75%);box-shadow:0 0 35px #d9a6ff88;animation:planetFloat 7s ease-in-out infinite alternate}
-#space-journey .planet.p1{width:55px;height:55px;left:12%;top:28%}#space-journey .planet.p2{width:28px;height:28px;right:14%;top:62%;animation-delay:-2s}
-@keyframes planetFloat{to{transform:translate(12px,-18px)}}
-@media(max-width:600px){#space-journey .space-heading{margin-top:55px}#space-journey .earth{bottom:-48%}#space-journey .delhi-ground{height:19%}#space-journey .universe-message{margin-top:160px}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--night:#100f2b;--gold:#f4d79a;--pink:#f2b9d0;--cream:#fff5e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--night);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;max-width:96vw;overflow-x:auto;padding:8px;border:1px solid #f4d79a55;border-radius:30px;background:#100f2bd9;backdrop-filter:blur(12px)}
+nav a{white-space:nowrap;text-decoration:none;color:#ffeaca;font:9px 'DM Sans';letter-spacing:.12em;padding:8px 10px;border-radius:20px}nav a:hover{background:#f4d79a25}
+.page{min-height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;padding:100px 22px 70px;scroll-snap-align:start;text-align:center}
+.kicker{font:10px 'DM Sans';letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-weight:400;line-height:1.02;margin:16px 0;color:#fff0d7;text-shadow:0 0 30px #f4d79a44}
+h1{font-size:clamp(44px,9vw,96px)}h2{font-size:clamp(38px,7vw,72px)}
+.copy{font-size:clamp(20px,3vw,27px);line-height:1.5;color:#f4dfe8;max-width:760px;margin:12px auto}
+.eyebrow{font:10px 'DM Sans';letter-spacing:.3em;color:#f5d99d}
+#visa{background:radial-gradient(ellipse at 50% 45%,#69415f,#211a3d 55%,#0d0c22)}
+.passport{width:min(390px,88vw);min-height:490px;padding:30px 24px;border-radius:18px;border:3px double #e9c98c;background:linear-gradient(145deg,#284a47,#142f36 60%,#10242d);box-shadow:0 28px 80px #0009,inset 0 0 40px #f4d79a12;position:relative;transform:rotate(-2deg);animation:passportFloat 4s ease-in-out infinite}
+@keyframes passportFloat{50%{transform:rotate(2deg) translateY(-10px)}}
+.passport:before{content:"";position:absolute;inset:12px;border:1px solid #e9c98c88;border-radius:10px;pointer-events:none}
+.passport .emblem{font-size:65px;color:#f4d79a;margin:10px}.passport h2{font-size:38px;letter-spacing:.08em;margin:10px}.passport .visa-title{font:12px 'DM Sans';letter-spacing:.3em;color:#f4d79a}
+.passport .forever{font-size:30px;color:#fff0d7;margin:22px 0 10px}.passport .details{font:11px/2 'DM Sans';letter-spacing:.12em;color:#f8e6c6}
+.approved{display:inline-block;margin-top:20px;border:3px solid #e9a4b9;color:#ffc2d5;padding:8px 16px;font:700 17px 'DM Sans';letter-spacing:.16em;transform:rotate(-8deg);opacity:0;animation:stamp .7s 2s forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(2) rotate(-8deg)}70%{opacity:1;transform:scale(.9) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+#airport{background:linear-gradient(#28294c,#75556c 65%,#e0a9a2)}
+.terminal{width:min(850px,95vw);height:310px;position:relative;border:8px solid #e8d9c7;border-bottom:0;border-radius:180px 180px 0 0;background:linear-gradient(#17213c,#35415b);box-shadow:0 0 50px #f8dca344}
+.terminal:before{content:"";position:absolute;inset:25px 30px 0;border:2px solid #d6c5b2;border-bottom:0;border-radius:150px 150px 0 0}
+.terminal-window{position:absolute;inset:48px 55px 0;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(135deg,#192944,#344f70);border:3px solid #c6b49f}
+.terminal-window span{height:100%;width:1px;background:#d9c9b655}
+.board{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:#101a29;color:#f8dc9f;padding:12px 20px;font:12px 'DM Sans';letter-spacing:.15em;white-space:nowrap}
+.people{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:22px;align-items:end}
+.person{width:74px;height:150px;position:relative}
+.person .head{width:38px;height:42px;border-radius:48%;background:#c98f70;margin:auto;position:relative;z-index:2}
+.person .hair{position:absolute;top:-5px;left:16px;width:43px;height:27px;border-radius:50% 50% 25% 25%;background:#30202c;z-index:3}
+.person .body{position:absolute;top:40px;left:5px;width:64px;height:110px;border-radius:28px 28px 4px 4px;background:#e8a8bd}
+.person.ray .body{background:#364a70}.person.ray .hair{background:#211b2a}
+.suitcase{position:absolute;width:28px;height:38px;border:3px solid #f4d79a;border-radius:5px;bottom:0;right:-14px;background:#79506b}
+#boarding{background:radial-gradient(ellipse at 50% 30%,#455d7d,#141a36 70%)}
+.ticket{width:min(720px,94vw);background:#fff2d9;color:#4c3549;border-radius:18px;padding:28px;text-align:left;box-shadow:0 24px 65px #0008;position:relative}
+.ticket:before,.ticket:after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#18203d;top:50%;transform:translateY(-50%)}.ticket:before{left:-14px}.ticket:after{right:-14px}
+.ticket-head{display:flex;justify-content:space-between;border-bottom:2px dashed #b99b8b;padding-bottom:16px;font:11px 'DM Sans';letter-spacing:.15em}
+.ticket-route{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:28px 0}.airport-code{font:700 clamp(30px,7vw,54px) 'DM Sans';color:#573c5b}.plane-icon{font-size:34px;color:#bd8c69;animation:planeNudge 2s infinite alternate}@keyframes planeNudge{to{transform:translateX(14px)}}
+.ticket-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px dashed #b99b8b;padding-top:16px;font:10px/1.7 'DM Sans';letter-spacing:.08em}
+#flight{background:linear-gradient(#101a3b,#4b6b8a 65%,#d6a6a5)}
+.sky{position:absolute;inset:0;background:radial-gradient(1px 1px at 15% 20%,white,transparent),radial-gradient(2px 2px at 70% 15%,#fff,transparent),radial-gradient(1px 1px at 88% 40%,white,transparent);background-size:180px 160px}
+.plane{position:relative;width:min(650px,94vw);height:260px;animation:planeFloat 4s ease-in-out infinite}
+.plane-body{position:absolute;left:5%;top:95px;width:90%;height:90px;background:linear-gradient(#fff,#b8c8d8);border-radius:70% 35% 35% 70%;box-shadow:0 15px 30px #0004}
+.plane-body:before{content:"";position:absolute;right:8%;top:-58px;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:80px solid #d9e1eb;transform:skewX(-18deg)}
+.plane-body:after{content:"";position:absolute;left:20%;top:68px;width:50%;height:9px;background:#b36d89;border-radius:10px}
+.wing{position:absolute;left:38%;top:138px;width:180px;height:95px;background:linear-gradient(130deg,#dce5ee,#899db8);clip-path:polygon(0 0,100% 40%,25% 100%);z-index:3}
+.windows{position:absolute;top:115px;left:28%;display:flex;gap:15px;z-index:4}.windows i{width:14px;height:14px;border-radius:50%;background:#36516c;border:2px solid #fff}
+.plane-label{position:absolute;left:45%;top:180px;z-index:5;color:#5c4b60;font:10px 'DM Sans';letter-spacing:.15em}
+@keyframes planeFloat{50%{transform:translateY(-14px) rotate(-1deg)}}
+#clouds{background:linear-gradient(#3e5e83,#9ebbd0 60%,#f0c8c4)}
+.cloudbank{position:absolute;inset:auto -10% -8%;height:55%;background:radial-gradient(ellipse at 20% 80%,#fff 0 18%,transparent 19%),radial-gradient(ellipse at 42% 95%,#fff 0 24%,transparent 25%),radial-gradient(ellipse at 70% 85%,#fff 0 22%,transparent 23%),radial-gradient(ellipse at 92% 90%,#fff 0 25%,transparent 26%);filter:drop-shadow(0 -15px 20px #fff8)}
+.message-card{position:relative;z-index:2;width:min(760px,94vw);padding:32px;border-radius:25px;background:#fff8edeb;color:#63475c;box-shadow:0 20px 70px #2d315455;animation:messageRise 2s both}
+@keyframes messageRise{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+.message-card h2{color:#86526e;text-shadow:none}
+#newyear{background:radial-gradient(ellipse at 50% 45%,#3d326d,#11112c 70%)}
+.sparkles{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#f7d99a 1px,transparent 1.5px);background-size:90px 90px,137px 137px;animation:sparkleMove 15s linear infinite}
+@keyframes sparkleMove{to{background-position:0 -300px,0 240px}}
+#newyear h2{background:linear-gradient(90deg,#fff1d0,#f4b8d0,#b7d8ff,#fff1d0);background-size:250%;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250%}}
+.message-list{position:relative;z-index:2;display:grid;gap:12px;width:min(720px,95vw)}
+.msg{padding:15px 22px;border:1px solid #f3d79a55;border-radius:18px;background:#ffffff12;backdrop-filter:blur(8px);font-size:clamp(19px,3vw,25px);animation:messageRise .8s both}
+.msg:nth-child(2){animation-delay:.5s}.msg:nth-child(3){animation-delay:1s}.msg:nth-child(4){animation-delay:1.5s}
+#memories{background:linear-gradient(145deg,#392746,#17162f)}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(800px,95vw)}
+.memory{min-height:140px;display:grid;place-items:center;padding:20px;border-radius:18px;background:linear-gradient(145deg,#f8dfd9,#d5b6cb);color:#593e57;font-size:23px;box-shadow:0 12px 30px #0003}
+#promises{background:radial-gradient(ellipse,#624b6c,#18152e 70%)}
+.promise{width:min(680px,94vw);padding:18px;margin:10px auto;border-bottom:1px solid #f4d79a55;font-size:clamp(21px,3vw,28px)}
+#destinations{background:linear-gradient(#1b2344,#5c527a)}
+.destination{display:inline-grid;place-items:center;width:145px;height:145px;margin:10px;border-radius:50%;border:1px solid #f4d79a88;background:radial-gradient(circle at 35% 25%,#fff0d7,#ba8cae 45%,#3d426d 80%);box-shadow:0 0 40px #d4b2ff33;font-size:19px;animation:planetBob 4s ease-in-out infinite alternate}
+.destination:nth-child(2){animation-delay:-1s}.destination:nth-child(3){animation-delay:-2s}@keyframes planetBob{to{transform:translateY(-13px)}}
+#finale{background:radial-gradient(ellipse,#6c3c68,#100f2b 70%)}
+.final-heart{font-size:100px;color:#ffc5d8;animation:heartbeat 1.5s infinite}@keyframes heartbeat{50%{transform:scale(1.16);filter:drop-shadow(0 0 35px #ff8fb8)}}
+.final-title{font-size:clamp(52px,12vw,112px);background:linear-gradient(90deg,#fff0d0,#f3b6d0,#fff0d0);background-clip:text;-webkit-background-clip:text;color:transparent}
+.next{display:inline-block;margin-top:24px;padding:12px 22px;border:1px solid #f4d79a88;border-radius:25px;color:#ffedcf;text-decoration:none;font:10px 'DM Sans';letter-spacing:.2em}
+@media(max-width:600px){.page{padding-top:100px}.terminal{height:260px}.memory-grid{grid-template-columns:1fr 1fr}.memory{min-height:125px;font-size:19px}.ticket{padding:22px 18px}.plane{transform:scale(.85)}}
 </style></head><body>
-<nav><a href="#journey">START</a><a href="#space-journey">SPACE</a><a href="#letter">LETTER</a><a href="#gallery">PHOTOS</a><a href="#wishes">WISHES</a><a href="#promise">PROMISE</a></nav>
-<header class="page hero" id="journey">
-<div class="stars"></div><div class="moon"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
-<div class="hero-title"><div class="kicker">Our little journey above the clouds</div><h1>2026 → 2027<br>Happy New Year, Zoya</h1><p>Two hearts. One beautiful journey.</p></div>
-<div class="balloon-flight">
-<svg class="balloon-svg" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="fabric" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe8b3"/><stop offset=".35" stop-color="#e9a0a8"/><stop offset=".7" stop-color="#a75f83"/><stop offset="1" stop-color="#463b6a"/></linearGradient>
-<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2c7"/><stop offset="1" stop-color="#c58a4d"/></linearGradient>
-<linearGradient id="basket" x2="0" y2="1"><stop stop-color="#bc8151"/><stop offset=".4" stop-color="#815333"/><stop offset="1" stop-color="#4b3029"/></linearGradient>
-<radialGradient id="shine"><stop stop-color="#fff7d9" stop-opacity=".8"/><stop offset="1" stop-color="#fff7d9" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="205" cy="230" rx="175" ry="205" fill="url(#shine)" opacity=".22"/>
-<path d="M210 20C105 20 35 92 40 195c4 90 72 160 133 202h74c61-42 129-112 133-202C385 92 315 20 210 20Z" fill="url(#fabric)" stroke="#ffe7bb" stroke-width="5"/>
-<path d="M210 23C166 83 145 165 145 397M210 23c44 60 65 142 65 374M45 177q165 50 330 0M60 270q150 54 300 0M100 350q110 38 220 0" fill="none" stroke="#fff0d0" stroke-width="4" opacity=".55"/>
-<path d="M82 100Q210 160 338 100M48 210Q210 270 372 210M75 305Q210 365 345 305" fill="none" stroke="#5e3d62" stroke-width="3" opacity=".28"/>
-<path d="M92 90Q210 35 328 90" fill="none" stroke="#fff7df" stroke-width="3" opacity=".6"/>
-<path d="M115 145Q210 185 305 145" fill="none" stroke="#fff5db" stroke-width="2" opacity=".55"/>
-<rect x="105" y="215" width="210" height="64" rx="13" fill="#412b55" opacity=".82" stroke="#f7d99b" stroke-width="2"/>
-<text x="210" y="242" text-anchor="middle" fill="#fff1d0" font-family="Georgia,serif" font-size="24" font-weight="bold">2026 → 2027</text>
-<text x="210" y="263" text-anchor="middle" fill="#f7d99b" font-family="Arial,sans-serif" font-size="9" letter-spacing="3">A NEW CHAPTER</text>
-<path d="M145 395l-27 75M275 395l27 75M175 405l-10 65M245 405l10 65" stroke="#e9d2a4" stroke-width="4"/>
-<path d="M135 463h150l-12 78H147Z" fill="url(#basket)" stroke="#f1d39c" stroke-width="4"/>
-<path d="M140 480h140M138 500h144M135 520h150" stroke="#e5b77d" stroke-width="4" opacity=".75"/>
-<path d="M152 470v68m24-68v70m24-70v70m24-70v70m24-70v70m24-70v68" stroke="#4b3029" stroke-width="2" opacity=".7"/>
-<path d="M148 463q-8-20 0-35m124 35q8-20 0-35" fill="none" stroke="#d7c19b" stroke-width="3"/>
-<g class="basket-people">
-<circle cx="183" cy="425" r="18" fill="#c98c69"/><path d="M165 425q3-29 36-18l5 20Z" fill="#2d2034"/><path d="M165 446q18-18 36 0l9 22h-53Z" fill="#f0c4d1"/>
-<circle cx="235" cy="425" r="18" fill="#b77a5f"/><path d="M216 423q7-30 37-14l2 20h-39Z" fill="#38283b"/><path d="M217 446q18-18 36 0l9 22h-54Z" fill="#e7c28e"/>
-<path d="M176 425q7 6 14 0m36 0q7 6 14 0" stroke="#513943" stroke-width="2" fill="none" stroke-linecap="round"/>
-</g>
-<path d="M191 460q19-14 38 0" stroke="#f6d99b" stroke-width="3" fill="none"/>
-</svg></div>
-<div class="cloud-letter"><div class="note">“Zoya, even the sky feels like home when I'm sharing the journey with you.”<small>— A LETTER FROM RAYYAN ♡</small></div></div>
-<div class="scroll-hint">OUR STORY CONTINUES BELOW ↓</div>
-</header>
-<section class="page" id="space-journey">
-<div class="space-scene"></div><div class="orbit"></div><div class="planet p1"></div><div class="planet p2"></div>
-<div class="space-heading"><div class="kicker">Chapter 02 · Delhi to the stars</div><h2>Our little trip beyond Earth</h2><p class="copy">Destination: the whole universe. Starting right here in Delhi.</p></div>
-<div class="delhi-ground"></div><div class="india-gate"></div><div class="delhi-label">NEW DELHI, INDIA · LIFTOFF</div><div class="earth"></div>
-<svg class="rocket-flight" viewBox="0 0 120 250" xmlns="http://www.w3.org/2000/svg" aria-label="A space rocket flying from Earth"><defs><linearGradient id="rocketBody" x2="1" y2="1"><stop stop-color="#fff7e8"/><stop offset=".55" stop-color="#c8d8ee"/><stop offset="1" stop-color="#7b8eae"/></linearGradient><linearGradient id="rocketFire" x2="0" y2="1"><stop stop-color="#fffbd2"/><stop offset=".35" stop-color="#ffd05c"/><stop offset="1" stop-color="#ff5a63" stop-opacity="0"/></linearGradient></defs><path d="M60 8C35 34 31 80 34 150h52C89 80 85 34 60 8Z" fill="url(#rocketBody)" stroke="#fff" stroke-width="3"/><path d="M60 8C48 23 43 37 40 52h40C77 37 72 23 60 8Z" fill="#d65d78"/><circle cx="60" cy="78" r="14" fill="#19345b" stroke="#f4d99b" stroke-width="5"/><path d="M35 116L12 154l23-7m50-31 23 38-23-7" fill="#d45e77" stroke="#ffe6be" stroke-width="3"/><path d="M43 145h34l-7 25H50Z" fill="#9baac1"/><path class="flame" d="M43 165Q60 250 77 165Q60 185 43 165Z" fill="url(#rocketFire)"/><path d="M60 168Q52 221 60 236Q68 218 60 168Z" fill="#fff6cb" opacity=".9"/></svg>
-<div class="universe-message"><div class="kicker">Somewhere beyond every star</div><h2>Even the universe feels ordinary next to you.</h2><p>I travelled past Delhi, beyond the clouds, beyond the Earth and through a universe full of stars…<br>but no galaxy could ever shine as beautifully as you do, Zoya. ♡</p><div class="kicker">THE UNIVERSE IS HUGE · BUT YOU ARE MY FAVOURITE WONDER</div></div>
-</section>
-<main>
-<section class="page" id="letter"><div class="letter-card"><div class="kicker" style="color:#9a6b54">A little letter, carried by the clouds</div><h2 style="color:#67465b;text-shadow:none">To my favourite person</h2>
-<p>My dearest Zoya,</p><p>As one year turns into another, I wanted to make a little world just for you. Thank you for the smiles, the conversations, the unexpected moments and all the memories that have made this year feel special.</p><p>I hope 2027 brings you peace, confidence, happiness and every good thing your heart is wishing for. I hope we keep learning, laughing and collecting moments that one day we'll look back on with the biggest smiles.</p><p>No grand words can replace the little things: showing up, listening, cheering each other on and making ordinary days memorable.</p><p>Here's to a beautiful new chapter.</p><p>With love,<br><strong>Rayyan ♡</strong></p></div></section>
-<section class="page" id="gallery"><div class="wide"><div class="kicker">Chapter 03 · Our gallery</div><h2>Little moments, forever memories</h2><p class="sub">Add your favourite photographs below. They'll appear like a little film of your story.</p><div class="photos" id="photos"></div><label class="upload-label" for="photoFiles">＋ Add our photographs</label><input id="photoFiles" type="file" accept="image/*" multiple></div></section>
-<section class="page" id="wishes"><div class="wide"><div class="kicker">Chapter 04 · A sky full of wishes</div><h2>For your 2027</h2><p class="sub">A few wishes I hope follow you into every new morning.</p><div class="wish-grid"><div class="wish">May your days be lighter and your heart feel at peace. ✧</div><div class="wish">May every dream you're working for come a little closer. ♡</div><div class="wish">May you always find reasons to laugh, explore, learn and shine. ✨</div></div></div></section>
-<section class="page" id="timeline"><div class="wide"><div class="kicker">Chapter 05 · The little timeline</div><h2>Our story, one moment at a time</h2><p class="sub">Some moments deserve their own little place in the sky.</p><div class="timeline"><div class="moment"><h3>The beginning</h3><p>When a simple hello became a memory worth keeping.</p></div><div class="moment"><h3>The coffee moments</h3><p>Little conversations, favourite drinks and time that went by too quickly.</p></div><div class="moment"><h3>The unexpected laughs</h3><p>The tiny silly things that somehow become the best stories.</p></div><div class="moment"><h3>And everything still ahead</h3><p>More places, more photographs and more chapters to write.</p></div></div></div></section>
-<section class="page" id="promise"><div class="promise-card"><div class="kicker">Chapter 06 · A promise for the new year</div><h2>Keep choosing the good</h2><p>Let's make this year about kindness, patience, honest conversations and cheering for each other's dreams. Let's celebrate the small wins, learn from the hard days and never stop finding beauty in ordinary moments.</p><p style="color:#f2d49b;font-size:22px;font-style:italic">One year ends. A new adventure begins.</p></div></section>
-<section class="page" id="finale"><div class="final-wrap"><div class="kicker">Chapter 07 · The grand finale</div><h2>One last moment<br>above the clouds</h2><div class="hug-scene" role="img" aria-label="Two illustrated characters embracing under fireworks"><div class="halo"></div><svg viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="dress" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe0e8"/><stop offset="1" stop-color="#b96c9b"/></linearGradient><linearGradient id="suit" x1="0" x2="1"><stop stop-color="#34304c"/><stop offset="1" stop-color="#111528"/></linearGradient><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#e8b18d"/><stop offset="1" stop-color="#b87561"/></linearGradient></defs>
-<ellipse cx="260" cy="387" rx="155" ry="22" fill="#f5c8d8" opacity=".18"/>
-<path d="M90 340Q130 260 205 250L250 365H100Z" fill="url(#suit)"/><path d="M430 340Q390 260 315 250L270 365H420Z" fill="url(#dress)"/>
-<path d="M160 210Q140 120 215 110Q270 105 278 185L260 290L160 290Z" fill="#292033"/>
-<path d="M275 190Q265 112 330 105Q405 108 390 220L365 300L285 285Z" fill="#38253a"/>
-<path d="M200 140Q230 95 263 140Q280 180 252 214L218 218Q188 185 200 140Z" fill="url(#skin)"/>
-<path d="M285 140Q315 94 355 135Q370 180 337 215L303 214Q275 185 285 140Z" fill="url(#skin)"/>
-<path d="M197 145Q200 92 252 105Q278 117 270 160Q250 126 218 135Z" fill="#241b2b"/><path d="M283 145Q290 95 345 110Q376 129 358 166Q337 125 305 139Z" fill="#2c1c2d"/>
-<path d="M210 214Q250 195 285 220L305 370Q255 400 205 370Z" fill="url(#suit)"/>
-<path d="M300 213Q340 198 370 235L408 370Q345 405 286 370Z" fill="url(#dress)"/>
-<path d="M214 232Q160 210 147 265Q160 303 240 293" fill="none" stroke="url(#skin)" stroke-width="28" stroke-linecap="round"/>
-<path d="M365 237Q410 215 425 265Q410 302 330 294" fill="none" stroke="url(#skin)" stroke-width="27" stroke-linecap="round"/>
-<path d="M228 260Q260 300 316 270" fill="none" stroke="url(#skin)" stroke-width="23" stroke-linecap="round"/>
-<path d="M300 258Q270 300 220 274" fill="none" stroke="url(#skin)" stroke-width="23" stroke-linecap="round"/>
-<path d="M240 210Q260 236 280 211" fill="none" stroke="#9b5e62" stroke-width="3" opacity=".6"/>
-<path d="M310 210Q330 235 350 207" fill="none" stroke="#9b5e62" stroke-width="3" opacity=".6"/>
-<path d="M200 365Q260 390 310 365" stroke="#f5d69b" stroke-width="3" fill="none"/>
-<g fill="#f8d99b"><path d="M120 80l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z"/><path d="M405 65l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z"/><path d="M260 35l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/></g>
-</svg><div class="hug-caption">A hug that says everything. ♡</div></div><h2 class="love-title">I LOVE YOU</h2><p class="kicker">RAYYAN × ZOYA · 2027</p><p class="copy">With you, always and forever.</p></div></section>
-</main><footer>MADE WITH LOVE · A LITTLE UNIVERSE FOR ZOYA</footer>
+<nav><a href="#visa">VISA</a><a href="#airport">AIRPORT</a><a href="#boarding">TICKET</a><a href="#flight">FLIGHT</a><a href="#clouds">CLOUDS</a><a href="#newyear">2027</a><a href="#memories">MEMORIES</a><a href="#promises">PROMISES</a><a href="#destinations">WORLDS</a><a href="#finale">FINALE</a></nav>
+<section class="page" id="visa"><div><div class="kicker">A very special travel document</div><h1>The Forever Visa</h1><p class="copy">An invitation to a lifetime of little adventures, laughter and togetherness.</p>
+<div class="passport"><div class="emblem">✧</div><div class="visa-title">UNITED HEARTS · SPECIAL EDITION</div><h2>FOREVER VISA</h2><div class="forever">Together, always ♡</div><div class="details">HOLDER 01 · RAYYAN<br>HOLDER 02 · ZOYA<br>DESTINATION · OUR FUTURE<br>VALID FROM · THIS MOMENT<br>VALID UNTIL · FOREVER</div><div class="approved">APPROVED FOR FOREVER</div></div>
+<a class="next" href="#airport">ACCEPT INVITATION ↓</a></div></section>
+<section class="page" id="airport"><div><div class="kicker">Chapter 02 · Departure day</div><h2>Delhi Airport, here we come</h2><p class="copy">Two little travellers, one big adventure. Our boarding call is waiting.</p><div class="terminal"><div class="board">DEPARTURES · FOREVER TOGETHER · ON TIME ♡</div><div class="terminal-window"><span></span><span></span><span></span><span></span><span></span></div><div class="people"><div class="person ray"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="suitcase"></div></div><div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="suitcase"></div></div></div></div><a class="next" href="#boarding">GO TO BOARDING ↓</a></div></section>
+<section class="page" id="boarding"><div><div class="kicker">Chapter 03 · Your boarding pass</div><h2>Seats together, please</h2><div class="ticket"><div class="ticket-head"><span>FOREVER AIRWAYS</span><span>BOARDING PASS · 001</span></div><div class="ticket-route"><div><div class="airport-code">DEL</div><small>NEW DELHI, INDIA</small></div><div class="plane-icon">✈</div><div style="text-align:right"><div class="airport-code">♡∞</div><small>OUR FOREVER</small></div></div><div class="ticket-meta"><div>PASSENGERS<br><b>RAYYAN & ZOYA</b></div><div>SEATS<br><b>TOGETHER · 01A/01B</b></div><div>GATE<br><b>LOVE · 24/7</b></div></div></div><p class="copy">No return ticket needed. This journey is about making beautiful memories.</p><a class="next" href="#flight">BOARD THE FLIGHT ↓</a></div></section>
+<section class="page" id="flight"><div class="sky"></div><div style="position:relative;z-index:2"><div class="kicker">Chapter 04 · Wheels up</div><h2>Our flight is taking off</h2><p class="copy">Fasten your seatbelts. The clouds are calling!</p><div class="plane"><div class="plane-body"></div><div class="wing"></div><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="plane-label">RAYYAN ✦ ZOYA</div></div><p class="copy">Next stop: a year full of magic.</p><a class="next" href="#clouds">ABOVE THE CLOUDS ↓</a></div></section>
+<section class="page" id="clouds"><div class="cloudbank"></div><div class="message-card"><div class="kicker">Chapter 05 · Somewhere above the clouds</div><h2>A little message from the sky</h2><p class="copy" style="color:#674a62">Dear Zoya, if I could choose any destination in the world, I'd still choose every journey that lets me cheer for you, laugh with you and make memories by your side.</p><p style="font-size:24px;color:#9b6380">You make the ordinary feel magical. ♡</p><a class="next" style="color:#674a62;border-color:#a77a8c" href="#newyear">SEE THE NEW YEAR ↓</a></div></section>
+<section class="page" id="newyear"><div class="sparkles"></div><div style="position:relative;z-index:2"><div class="kicker">Chapter 06 · A new chapter begins</div><h2>HAPPY NEW YEAR</h2><h1>2027 ✨</h1><div class="message-list"><div class="msg">May this year bring you endless reasons to smile.</div><div class="msg">May your dreams find their wings and take flight.</div><div class="msg">May every new day bring peace, courage and happiness.</div><div class="msg">And may we keep collecting little moments worth remembering. ♡</div></div><a class="next" href="#memories">KEEP OUR JOURNEY GOING ↓</a></div></section>
+<section class="page" id="memories"><div><div class="kicker">Chapter 07 · Little things, big memories</div><h2>Our memory sky</h2><p class="copy">A few things I hope we never stop making time for.</p><div class="memory-grid"><div class="memory">☕ Coffee dates</div><div class="memory">🌙 Late-night talks</div><div class="memory">📸 Silly photographs</div><div class="memory">🗺️ New places</div></div><a class="next" href="#promises">NEXT CHAPTER ↓</a></div></section>
+<section class="page" id="promises"><div><div class="kicker">Chapter 08 · A few little promises</div><h2>For the journey ahead</h2><div class="promise">♡ To listen with patience and speak with kindness.</div><div class="promise">♡ To celebrate each other's little and big wins.</div><div class="promise">♡ To make room for laughter, learning and new dreams.</div><div class="promise">♡ To keep choosing respect, honesty and care.</div><a class="next" href="#destinations">EXPLORE OUR WORLDS ↓</a></div></section>
+<section class="page" id="destinations"><div><div class="kicker">Chapter 09 · Places in our imagination</div><h2>Our universe of possibilities</h2><p class="copy">Every new sunrise is another place to begin.</p><div><div class="destination">Moonlight<br>Moments</div><div class="destination">Dream<br>Planet</div><div class="destination">Starry<br>Skies</div></div><a class="next" href="#finale">ARRIVE AT THE FINALE ↓</a></div></section>
+<section class="page" id="finale"><div><div class="kicker">Chapter 10 · Our destination</div><div class="final-heart">♥</div><h1 class="final-title">FOREVER</h1><h2>Happy New Year, Zoya</h2><p class="copy">Wherever life takes us, may it be filled with kindness, courage, laughter and beautiful new beginnings.</p><div class="kicker">RAYYAN × ZOYA · 2027</div><p style="font-size:23px;color:#f5c9d9">Your favourite travel companions ♡</p></div></section>
 <script>
 (function(){
-const photos=document.getElementById('photos'),labels=['Our First Date ✦','A favourite moment ✧','A day to remember ♡','More memories to come'];
-function addCard(src,title){const el=document.createElement('article');el.className='photo-card';const frame=document.createElement('div');frame.className='photo-frame';if(src){const img=document.createElement('img');img.src=src;img.alt=title;frame.appendChild(img)}else frame.textContent='Your photo goes here';const h=document.createElement('h3');h.textContent=title;const s=document.createElement('small');s.textContent='A MOMENT TO KEEP';el.append(frame,h,s);photos.appendChild(el)}
-labels.forEach(x=>addCard('',x));
-document.getElementById('photoFiles').addEventListener('change',e=>{photos.innerHTML='';Array.from(e.target.files).forEach((file,i)=>addCard(URL.createObjectURL(file),i===0?'Our First Date':'A beautiful memory'))});
-const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){Array.from(photos.children).forEach((el,i)=>setTimeout(()=>el.classList.add('show'),i*450));io.disconnect()}}),{threshold:.15});io.observe(document.getElementById('gallery'));
+const links=document.querySelectorAll('nav a');
+const sections=document.querySelectorAll('.page');
+if('IntersectionObserver' in window){
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.style.background=link.getAttribute('href')==='#'+entry.target.id?'#f4d79a25':'transparent')}}),{threshold:.45});
+sections.forEach(section=>observer.observe(section));
+}
 })();
 </script></body></html>
