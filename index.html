@@ -437,7 +437,7 @@ body.journey-started{--cinematic-glow:#f4d79a}
   const pct=Math.max(0,Math.min(100,((Date.now()-journeyStart)/(target-journeyStart))*100));
   if(progress)progress.style.width=pct.toFixed(3)+'%';
   if(progressText)progressText.textContent=pct.toFixed(1)+'%';
-  if(diff<=10000){gate.classList.add('lock-final-count');if(moment)moment.textContent=seconds>0?' '+seconds+' · GET READY FOR 2027 ✨':'WELCOME TO 2027 ✨';if(diff<=3000&&diff>0&&lastSpokenSecond!==seconds){lastSpokenSecond=seconds;if(window.__showMidnightBeat)window.__showMidnightBeat(seconds);}}
+  if(diff<=10000){gate.classList.add('lock-final-count');if(moment)moment.textContent=seconds>0?' '+seconds+' · GET READY FOR 2027 ✨':'WELCOME TO 2027 ✨';if(diff<=3000&&diff>0){const finalBeat=Math.ceil(diff/1000);if(lastSpokenSecond!==finalBeat){lastSpokenSecond=finalBeat;if(window.__showMidnightBeat)window.__showMidnightBeat(finalBeat);}}}
   else if(moment)moment.textContent='A beautiful new chapter is almost here ♡';
  }
  document.body.classList.add('midnight-locked');tick();timer=setInterval(tick,250);
