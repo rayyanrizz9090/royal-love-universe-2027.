@@ -362,12 +362,10 @@ body.journey-started{--cinematic-glow:#f4d79a}
 
 /* Full-screen true-alpha rose-petal overlay: two drifting layers, no checkerboard or white card. */
 .rose-rain{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;perspective:1000px}
-.rose-rain .rose-shower{position:absolute;inset:-12% -8%;width:116%;height:124%;object-fit:cover;display:block;background:transparent;mix-blend-mode:normal;user-select:none;pointer-events:none;will-change:transform}
-.rose-rain .rose-shower-a{opacity:.92;animation:roseShowerDriftA 17s linear infinite}
-.rose-rain .rose-shower-b{opacity:.48;transform:scale(1.12) rotate(9deg);animation:roseShowerDriftB 23s linear infinite}
+.rose-rain .rose-shower{position:absolute;inset:8% auto auto 50%;width:68%;height:78%;object-fit:contain;display:block;transform:translateX(-50%);opacity:.22;background:transparent;mix-blend-mode:normal;user-select:none;pointer-events:none;will-change:transform;animation:roseShowerDriftA 28s ease-in-out infinite}
 @keyframes roseShowerDriftA{0%{transform:translate3d(-1.5%,-9%,0) rotate(-2deg) scale(1.02)}50%{transform:translate3d(1.5%,0,0) rotate(2deg) scale(1.06)}100%{transform:translate3d(-1.5%,9%,0) rotate(-2deg) scale(1.02)}}
 @keyframes roseShowerDriftB{0%{transform:translate3d(2%,-12%,0) rotate(8deg) scale(1.12)}50%{transform:translate3d(-2%,1%,0) rotate(12deg) scale(1.16)}100%{transform:translate3d(2%,12%,0) rotate(8deg) scale(1.12)}}
-@media(max-width:600px){.rose-rain .rose-shower{inset:-6% -38%;width:176%;height:112%;object-fit:cover}.rose-rain .rose-shower-b{opacity:.38}}
+@media(max-width:600px){.rose-rain .rose-shower{inset:12% auto auto 50%;width:88%;height:68%;object-fit:contain;opacity:.18}}
 @media(prefers-reduced-motion:reduce){.rose-rain .rose-shower{animation:none}}
 </style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"></head><body>
 <div id="musicStartScreen" role="dialog" aria-modal="true" aria-label="Start the New Year surprise"><div class="start-screen-stars" aria-hidden="true"></div><div class="start-screen-content"><div class="start-screen-kicker">A LITTLE SURPRISE FOR YOU</div><div class="start-screen-ornament">✧</div><h1>OUR NEW YEAR<br>JOURNEY</h1><p>One little start. A whole universe of memories.</p><button id="beginSurprise" type="button">START ♡</button><div class="start-screen-foot">MADE WITH LOVE · RAYYAN & ZOYA</div></div></div>
@@ -423,7 +421,7 @@ body.journey-started{--cinematic-glow:#f4d79a}
  if(Date.now()>=target){gate.remove();setTimeout(()=>{const start=document.getElementById('startFlight');if(start&&document.getElementById('intro'))start.click();},7200);return;}
  const rain=document.createElement('div');rain.className='rose-rain';rain.setAttribute('aria-hidden','true');gate.appendChild(rain);
  const roseOverlay='https://img.mistjar.com/a/set158/falling-rose-petals-1024.webp?v=c96257e713';
- rain.innerHTML='<img class="rose-shower rose-shower-a" src="'+roseOverlay+'" alt="" draggable="false"><img class="rose-shower rose-shower-b" src="'+roseOverlay+'" alt="" draggable="false">';
+ rain.innerHTML='<img class="rose-shower" src="'+roseOverlay+'" alt="" draggable="false">';
 
  const ids={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
  const progress=document.getElementById('lockProgress'),progressText=document.getElementById('lockProgressText'),moment=document.getElementById('lockMoment');
