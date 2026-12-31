@@ -269,6 +269,20 @@ body.midnight-locked{overflow:hidden!important;height:100svh}
 /* Countdown upgrade: live midnight progress + final-ten-second moment */
 .lock-progress-wrap{width:min(440px,86vw);margin:22px auto 0;text-align:left;position:relative;z-index:2}.lock-progress-meta{display:flex;justify-content:space-between;gap:12px;color:#e9d6b6;font-size:9px;letter-spacing:2px}.lock-progress-meta strong{color:#f7d99b;font-weight:600;letter-spacing:1px}.lock-progress-track{height:5px;margin-top:10px;border-radius:99px;background:#ffffff20;overflow:hidden;box-shadow:0 0 18px #d9ad6640}.lock-progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b9824b,#ffe6a6,#fff4d7);box-shadow:0 0 14px #ffdf9b;transition:width .35s linear}.lock-moment{text-align:center;margin:13px 0 0;color:#f0d9bc;font-size:12px;letter-spacing:.5px;transition:all .3s}.midnight-locked.lock-final-count .lock-emblem{animation:finalPulse .55s ease-in-out infinite alternate}.midnight-locked.lock-final-count .countdown-frame{border-color:#f4d79a99;box-shadow:0 0 45px #e9bd6c55, inset 0 0 24px #e9bd6c18}.midnight-locked.lock-final-count .lock-moment{color:#ffe6a6;text-shadow:0 0 16px #ffcf79;font-weight:700;letter-spacing:1.4px}@keyframes finalPulse{to{transform:scale(1.22) rotate(12deg);filter:drop-shadow(0 0 20px #ffe2a0)}}
 /* Soft rose rain over the midnight countdown */
+/* Realistic illustrated rose blooms and loose petals for the countdown rain */
+.rose-rain{perspective:900px}
+.falling-rose{position:absolute;top:-105px;left:var(--left);width:var(--flower-size);height:var(--flower-size);display:block;opacity:0;filter:drop-shadow(0 8px 9px #10081788);animation:realRoseFall var(--duration) linear forwards;transform-style:preserve-3d;will-change:transform,opacity}
+.falling-rose svg{display:block;width:100%;height:100%;overflow:visible;animation:roseTumble 2.8s ease-in-out infinite alternate}
+.falling-rose .rose-bloom{transform-origin:50% 50%;filter:drop-shadow(0 2px 2px #4a102d88)}
+.falling-rose .rose-petal{stroke:#7b183c;stroke-opacity:.35;stroke-width:1.1}
+.falling-rose .loose-petal{position:absolute;width:48%;height:28%;left:26%;top:36%;border-radius:90% 12% 85% 18%;background:radial-gradient(ellipse at 28% 25%,#ffd4d9 0%,#e97891 28%,#b92d59 67%,#64142f 100%);box-shadow:inset 2px 2px 4px #fff7, inset -3px -4px 5px #5b102c88,0 3px 5px #18081766;animation:loosePetalSpin 1.9s ease-in-out infinite alternate}
+.falling-rose.loose .rose-bloom{display:none}
+.falling-rose.loose .loose-petal{display:block}
+.falling-rose:not(.loose) .loose-petal{display:none}
+@keyframes realRoseFall{0%{transform:translate3d(0,-12vh,0) rotateX(0) rotateZ(0) scale(.78);opacity:0}7%{opacity:var(--opacity)}35%{transform:translate3d(calc(var(--drift)*.55),34vh,0) rotateX(115deg) rotateZ(145deg) scale(1)}68%{transform:translate3d(var(--drift),73vh,0) rotateX(245deg) rotateZ(275deg) scale(.92)}100%{transform:translate3d(calc(var(--drift)*-.55),118vh,0) rotateX(360deg) rotateZ(430deg) scale(.82);opacity:0}}
+@keyframes roseTumble{from{transform:rotateY(-24deg) rotateZ(-16deg)}to{transform:rotateY(28deg) rotateZ(18deg)}}
+@keyframes loosePetalSpin{from{transform:rotate(-35deg) rotateY(0deg)}to{transform:rotate(65deg) rotateY(65deg)}}
+
 .rose-rain{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 .falling-rose{position:absolute;top:-55px;left:var(--left);font-size:var(--size);opacity:0;filter:drop-shadow(0 3px 7px #d95d8a66);animation:roseFall var(--duration) linear forwards;will-change:transform,opacity}
 @keyframes roseFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:var(--opacity)}50%{transform:translate3d(var(--drift),52vh,0) rotate(190deg)}100%{transform:translate3d(calc(var(--drift)*-.45),112vh,0) rotate(390deg);opacity:0}}
@@ -398,16 +412,16 @@ body.journey-started{--cinematic-glow:#f4d79a}
  const target=new Date(2027,0,1,0,0,0,0).getTime();
  if(Date.now()>=target){gate.remove();setTimeout(()=>{const start=document.getElementById('startFlight');if(start&&document.getElementById('intro'))start.click();},7200);return;}
  const rain=document.createElement('div');rain.className='rose-rain';rain.setAttribute('aria-hidden','true');gate.appendChild(rain);
- const roseChars=['🌹','🌹','🥀','🌸'];
+ const roseArt='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="roseCore" cx="38%" cy="28%" r="72%"><stop offset="0" stop-color="#ffd7dc"/><stop offset=".22" stop-color="#f18ba3"/><stop offset=".58" stop-color="#c63868"/><stop offset="1" stop-color="#64142f"/></radialGradient><linearGradient id="rosePetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0e2"/><stop offset=".28" stop-color="#ef8da5"/><stop offset=".7" stop-color="#bd315f"/><stop offset="1" stop-color="#67142f"/></linearGradient><linearGradient id="roseShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9b6c4"/><stop offset=".5" stop-color="#d64c77"/><stop offset="1" stop-color="#741638"/></linearGradient></defs><g class="rose-bloom"><path d="M50 88 C36 80 18 69 15 48 C11 24 32 8 50 13 C72 5 91 27 84 51 C82 70 65 82 50 88Z" fill="#315b38" opacity=".95"/><path class="rose-petal" d="M50 79 C22 82 9 59 20 37 C29 20 45 24 50 36 C60 17 82 23 84 45 C88 66 67 82 50 79Z" fill="url(#rosePetal)"/><path class="rose-petal" d="M49 76 C29 67 27 47 39 32 C50 17 69 29 72 43 C79 62 63 77 49 76Z" fill="url(#roseShade)"/><path class="rose-petal" d="M49 68 C35 57 39 39 51 31 C64 26 76 43 68 57 C63 67 55 71 49 68Z" fill="url(#roseCore)"/><path class="rose-petal" d="M49 60 C43 51 47 40 56 39 C67 39 68 52 60 59 C56 63 52 63 49 60Z" fill="#9f204c"/><path d="M53 57 C48 51 54 44 60 47 C65 51 59 59 54 59Z" fill="#5a102d"/><path d="M30 39 C31 28 39 23 47 26" fill="none" stroke="#ffdce2" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M57 18 C69 17 78 25 79 34" fill="none" stroke="#ffdce2" stroke-width="2.4" stroke-linecap="round" opacity=".45"/><path d="M19 53 C17 66 28 76 39 78 C31 69 28 59 30 51Z" fill="#e45b80" opacity=".75"/><path d="M49 77 L45 91 L54 88 L58 77Z" fill="#24492e"/><path d="M48 84 C34 72 25 77 22 84 C34 86 42 88 48 84Z" fill="#477b49"/><path d="M53 84 C67 72 77 77 80 84 C68 87 60 88 53 84Z" fill="#3d7042"/></g><i class="loose-petal"></i></svg>';
  function dropRose(){
   if(done||!gate.isConnected)return;
-  const rose=document.createElement('span');rose.className='falling-rose';rose.textContent=roseChars[Math.floor(Math.random()*roseChars.length)];
+  const rose=document.createElement('span');rose.className='falling-rose'+(Math.random()<.28?' loose':'');rose.innerHTML=roseArt;
   rose.style.setProperty('--left',Math.random()*100+'vw');
-  rose.style.setProperty('--size',(17+Math.random()*17)+'px');
-  rose.style.setProperty('--duration',(5+Math.random()*5)+'s');
-  rose.style.setProperty('--drift',(-65+Math.random()*130)+'px');
-  rose.style.setProperty('--opacity',(0.55+Math.random()*.4).toFixed(2));
-  rain.appendChild(rose);setTimeout(()=>rose.remove(),10500);
+  rose.style.setProperty('--flower-size',(Math.random()<.35?34+Math.random()*20:48+Math.random()*26)+'px');
+  rose.style.setProperty('--duration',(6+Math.random()*5)+'s');
+  rose.style.setProperty('--drift',(-75+Math.random()*150)+'px');
+  rose.style.setProperty('--opacity',(0.72+Math.random()*.28).toFixed(2));
+  rain.appendChild(rose);setTimeout(()=>rose.remove(),11500);
  }
  for(let i=0;i<9;i++)setTimeout(dropRose,i*260);
  const roseTimer=setInterval(dropRose,1000);
