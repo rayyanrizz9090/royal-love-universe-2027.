@@ -426,10 +426,10 @@ body.journey-started{--cinematic-glow:#f4d79a}
  const ids={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
  const progress=document.getElementById('lockProgress'),progressText=document.getElementById('lockProgressText'),moment=document.getElementById('lockMoment');
  const journeyStart=new Date(2026,11,31,0,0,0,0).getTime();
- let timer=null,done=false;
+ let timer=null,done=false,lastSpokenSecond=null;
  function pad(n){return String(n).padStart(2,'0')}
  function unlock(){
-  if(done)return;done=true;if(timer)clearInterval(timer);clearInterval(roseTimer);
+  if(done)return;done=true;if(timer)clearInterval(timer);
   document.body.classList.remove('midnight-locked');
   gate.classList.add('unlocked');
   for(let i=0;i<12;i++){const burst=document.createElement('i');burst.className='midnight-burst';burst.style.setProperty('--x',(5+i*8)+'vw');burst.style.setProperty('--y',(16+(i%3)*31)+'vh');document.body.appendChild(burst);setTimeout(()=>burst.remove(),1900);}
