@@ -362,8 +362,25 @@ body.journey-started{--cinematic-glow:#f4d79a}
 @keyframes roseShowerDriftB{0%{transform:translate3d(2%,-12%,0) rotate(8deg) scale(1.12)}50%{transform:translate3d(-2%,1%,0) rotate(12deg) scale(1.16)}100%{transform:translate3d(2%,12%,0) rotate(8deg) scale(1.12)}}
 @media(max-width:600px){.rose-rain .rose-shower{inset:-2% 0 0;width:100%;height:104%;object-fit:cover;object-position:center;opacity:.16}}
 @media(prefers-reduced-motion:reduce){.rose-rain .rose-shower{animation:none}}
-</style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"></head><body class="journey-started">
-</div>
+</style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<style id="anti-flicker-stability">
+/* Keep every chapter stable: no hidden-state flash while observers/scrolling settle. */
+.chapter .chapterinner,
+.chapter:not(.is-visible) .chapterinner,
+.chapter.is-visible .chapterinner {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+.letter-page .letter-sheet p,
+.letter-page.is-visible .letter-sheet p {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+</style>
+</head><body class="journey-started">
 
 <iframe id="journeyMusic" title="Lucky to Have You — JourneyTune Media" width="0" height="0" style="position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none" src="https://www.youtube-nocookie.com/embed/K2bLhrOrYHQ?autoplay=1&mute=0&controls=0&loop=1&playlist=K2bLhrOrYHQ&playsinline=1&rel=0&enablejsapi=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
