@@ -353,6 +353,10 @@ body.journey-started{--cinematic-glow:#f4d79a}
 @keyframes midnightRevealIn{to{opacity:1}}@keyframes revealStar{to{transform:translateY(-18px) rotate(45deg);opacity:.45}}
 @media(prefers-reduced-motion:reduce){#midnightLock .countdown-frame:after,#midnightReveal:before,#midnightReveal:after{animation:none}.midnight-final-number{animation:none;opacity:1}}
 @media(max-width:430px){#midnightLock .countdown-frame:before,#midnightLock .countdown-frame:after{width:280px;height:100px}}
+#musicEnable{position:fixed;z-index:100010;right:14px;bottom:82px;padding:12px 16px;border:1px solid #f4d79a;border-radius:28px;background:#17142eeF;color:#ffe8bc;font:700 10px 'DM Sans';letter-spacing:.12em;box-shadow:0 8px 28px #0008;cursor:pointer;touch-action:manipulation}
+#musicEnable:active{transform:scale(.97)}
+#musicEnable[hidden]{display:none}
+@media(max-width:600px){#musicEnable{right:12px;bottom:76px;padding:13px 15px}}
 
 
 /* Full-screen true-alpha rose-petal overlay: two drifting layers, no checkerboard or white card. */
@@ -396,7 +400,8 @@ body.journey-started{--cinematic-glow:#f4d79a}
 </style>
 </head><body class="journey-started">
 
-<iframe id="journeyMusic" title="Lucky to Have You — JourneyTune Media" width="0" height="0" style="position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none" src="https://www.youtube-nocookie.com/embed/K2bLhrOrYHQ?autoplay=1&mute=0&controls=0&loop=1&playlist=K2bLhrOrYHQ&playsinline=1&rel=0&enablejsapi=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe id="journeyMusic" title="Lucky to Have You — JourneyTune Media" width="200" height="200" style="position:fixed;width:200px;height:200px;left:-220px;top:0;border:0;opacity:0;pointer-events:none" src="https://www.youtube-nocookie.com/embed/K2bLhrOrYHQ?autoplay=1&mute=0&controls=0&loop=1&playlist=K2bLhrOrYHQ&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2Frayyanrizz9090.github.io" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<button id="musicEnable" type="button" aria-label="Enable background music">♫ ENABLE MUSIC</button>
 
 <div id="midnightLock" role="dialog" aria-modal="true" aria-label="New Year countdown lock"><div class="lock-stars" aria-hidden="true"></div><div class="lock-sky-glow" aria-hidden="true"></div><div class="lock-content"><div class="lock-kicker">A PRIVATE NEW YEAR SURPRISE · RAYYAN & ZOYA</div><div class="lock-emblem">✧</div><div class="midnight-clock" aria-hidden="true"><i class="clock-hand clock-hour"></i><i class="clock-hand clock-minute"></i><i class="clock-hand clock-second"></i><b></b></div><p class="lock-overline">THE JOURNEY OPENS AT MIDNIGHT</p><h1>WAIT FOR<br><em>2027</em></h1><p class="lock-message">This little universe is waiting for the New Year.<br>At exactly 12:00 AM, it will unlock automatically.</p><div class="countdown-frame"><div class="countdown-label">TIME LEFT UNTIL THE NEW YEAR</div><div class="countdown" aria-live="off"><div><strong id="cdDays">00</strong><span>DAYS</span></div><b>:</b><div><strong id="cdHours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="cdMinutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="cdSeconds">00</strong><span>SECONDS</span></div></div></div><div class="lock-progress-wrap"><div class="lock-progress-meta"><span>THE YEAR IS TURNING</span><strong id="lockProgressText">2026 → 2027</strong></div><div class="lock-progress-track"><i id="lockProgress"></i></div><p id="lockMoment" class="lock-moment">A beautiful new chapter is almost here ♡</p></div><div class="lock-foot">NO BUTTON NEEDED · IT UNLOCKS ON ITS OWN ♡</div></div><div class="lock-bottom">31 DECEMBER 2026 &nbsp; · &nbsp; DEPARTURE AT 00:00</div></div>
 <div id="intro" aria-label="2026 to 2027 flight opening">
@@ -481,6 +486,21 @@ body.journey-started{--cinematic-glow:#f4d79a}
 })();
 
 (function(){
+const musicFrame=document.getElementById('journeyMusic');
+const musicButton=document.getElementById('musicEnable');
+if(musicFrame&&musicButton){
+ let musicRetry=null,musicAttempts=0;
+ const sendMusicCommand=(func,args=[])=>{try{musicFrame.contentWindow.postMessage(JSON.stringify({event:'command',func,args}), 'https://www.youtube-nocookie.com');}catch(e){}};
+ musicButton.addEventListener('click',()=>{
+  musicAttempts=0;musicButton.textContent='♫ STARTING MUSIC…';musicButton.disabled=true;
+  sendMusicCommand('unMute');sendMusicCommand('setVolume',[100]);sendMusicCommand('playVideo');
+  if(musicRetry)clearInterval(musicRetry);
+  musicRetry=setInterval(()=>{
+   musicAttempts++;sendMusicCommand('unMute');sendMusicCommand('playVideo');
+   if(musicAttempts>=12){clearInterval(musicRetry);musicRetry=null;musicButton.disabled=false;musicButton.textContent='♫ IF SILENT, TAP AGAIN';}
+  },450);
+ },{passive:true});
+}
 const links=document.querySelectorAll('nav a');
 const sections=document.querySelectorAll('.page');
 if('IntersectionObserver' in window){
