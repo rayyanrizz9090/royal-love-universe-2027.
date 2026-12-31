@@ -44,8 +44,8 @@ input[type=file]{display:none}
 <button id="musicToggle">♫ Add music</button><input id="musicFile" type="file" accept="audio/*">
 <main>
 <section id="journey"><div id="world"><canvas id="scene"></canvas><div class="scene-vignette"></div><div class="hud"><div class="kicker" id="chapter">A ROYAL BEGINNING</div><h2 id="sceneTitle">A walk through our little universe</h2><p id="sceneSub">Scroll gently to travel from the palace to the clouds.</p></div><div class="scrollhint">SCROLL TO CONTINUE ↓</div></div></section>
-<section id="museum"><div class="museum-head"><div class="kicker">A gallery of us</div><h2>The Memory Museum</h2><p>Every photograph holds a little piece of our story.</p></div><div class="gallery" id="gallery"></div><div class="gallery-actions"><button id="addPhotos">＋ Add our photos</button><button class="secondary" id="backJourney">Return to our journey</button><input id="photoFiles" type="file" accept="image/*" multiple></div></section>
 <section id="finale"><div id="fireworks"></div><div><p>TO ANOTHER YEAR OF US</p><h2>HAPPY NEW YEAR<br>ZOYA</h2><p style="font-size:15px;letter-spacing:.2em">I LOVE YOU ✦</p><p style="letter-spacing:.12em;margin-top:30px">Forever grateful that our paths crossed.</p></div></section>
+<section id="museum"><div class="museum-head"><div class="kicker">A gallery of us</div><h2>The Memory Museum</h2><p>Every photograph holds a little piece of our story.</p></div><div class="gallery" id="gallery"></div><div class="gallery-actions"><button id="addPhotos">＋ Add our photos</button><button class="secondary" id="backJourney">Return to our journey</button><input id="photoFiles" type="file" accept="image/*" multiple></div></section>
 <section id="letter"><div class="letter-wrap"><div class="kicker">A little something from me to you</div><h2>One last thing, Zoya…</h2><div class="envelope" id="openLetter"><span>Open my letter ✦</span></div><article class="letter-copy" id="letterCopy"><p>My dearest Zoya,</p><p>As this new year begins, I just want you to know how grateful I am that you became a part of my story. Every little moment with you is special, and every memory gives me another reason to smile.</p><p>I hope we keep making beautiful memories, supporting each other, and growing together. May this year bring you happiness, peace, and everything your heart wishes for.</p><p>Here is to our story and all the chapters still waiting for us.</p><p>With all my love,<br><strong>Rayyan ❤️</strong></p></article></div></section>
 </main><footer>MADE WITH LOVE · RAYYAN × ZOYA · 2027</footer>
 <audio id="audio" loop></audio>
@@ -89,10 +89,7 @@ function memoryPanel(x,z,n,title){
  const label=new THREE.Mesh(new THREE.BoxGeometry(2.5,.38,.12),gold);label.position.y=-1.9;g.add(label);
  g.scale.setScalar(.001);pathMemories.push({g,progress:n/4});
 }
-memoryPanel(-4.8,-8,1,'Our First Date');
-memoryPanel(4.8,-18,2,'A Beautiful Day');
-memoryPanel(-4.8,-29,3,'More Moments');
-memoryPanel(4.8,-40,4,'Our Story');
+
 // Grand castle staircase and rooftop terrace
 box(20,.8,18,gold,0,.2,-15);
 for(let i=0;i<16;i++){const z=-7-i*1.35,y=.35+i*.23;box(7,.32,1.4,marble,0,y,z);box(7.3,.12,1.48,gold,0,y+.19,z)}
