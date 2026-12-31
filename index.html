@@ -383,18 +383,24 @@ body.journey-started{--cinematic-glow:#f4d79a}
   transform: none !important;
   transition: none !important;
 }
-/* Stabilise layered character artwork on mobile GPUs to prevent intermittent repaint flashes. */
+/* Avoid forcing extra GPU compositor layers: on some Android GPUs these cause
+   intermittent black/white repaint flashes while scrolling animated chapters. */
 .human,.human i,.person,.person *,.travellers,.castle-couple {
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
+  -webkit-backface-visibility:visible;
+  backface-visibility:visible;
 }
 .human,.person,.travellers,.castle-couple {
-  -webkit-transform:translateZ(0);
-  transform:translateZ(0);
-  isolation:isolate;
+  isolation:auto;
 }
 .human .head,.human .torso,.human .arm,.human .leg {
-  will-change:transform;
+  will-change:auto;
+}
+/* Keep large decorative layers from repainting continuously on mobile. */
+@media(max-width:700px){
+  .rose-rain .rose-shower{animation:none!important;transform:none!important}
+  .rose-rain{perspective:none}
+  #intro:after{animation:none!important}
+  #newyear:after,#finale:after{animation:none!important}
 }
 /* Do not restart the finale flash every time the last chapter re-enters view. */
 </style>
