@@ -52,17 +52,17 @@ input[type=file]{display:none}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-const canvas=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0x100d1c);scene.fog=new THREE.FogExp2(0x171321,.025);
+const canvas=document.querySelector('#scene'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9b7b67);scene.fog=new THREE.FogExp2(0x9b7b67,.006);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);camera.position.set(0,5,18);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
-scene.add(new THREE.HemisphereLight(0xd9c8ff,0x38202b,2.0));const key=new THREE.DirectionalLight(0xffdca0,3.1);key.position.set(-5,12,8);key.castShadow=true;scene.add(key);const fill=new THREE.PointLight(0xffb5cb,55,45);fill.position.set(5,6,-5);scene.add(fill);
-const gold=new THREE.MeshStandardMaterial({color:0xb99358,metalness:.72,roughness:.28}),marble=new THREE.MeshStandardMaterial({color:0x8e7b7b,metalness:.25,roughness:.35}),dark=new THREE.MeshStandardMaterial({color:0x211727,roughness:.5}),rose=new THREE.MeshStandardMaterial({color:0x8c405c,roughness:.65}),suit=new THREE.MeshStandardMaterial({color:0x272a3d,roughness:.58}),skin=new THREE.MeshStandardMaterial({color:0xc78d6d,roughness:.8}),cloudmat=new THREE.MeshStandardMaterial({color:0xd9cfe9,transparent:true,opacity:.72,roughness:1});
+scene.add(new THREE.HemisphereLight(0xfff0d5,0x80604d,3.2));const key=new THREE.DirectionalLight(0xffe5b0,4.5);key.position.set(-5,12,8);key.castShadow=true;scene.add(key);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.45;const fill=new THREE.PointLight(0xffd69a,95,65);fill.position.set(5,6,-5);scene.add(fill);
+const gold=new THREE.MeshStandardMaterial({color:0xf0ce88,metalness:.48,roughness:.24,emissive:0x6b431b,emissiveIntensity:.32}),marble=new THREE.MeshStandardMaterial({color:0xe7d7c5,metalness:.12,roughness:.28}),dark=new THREE.MeshStandardMaterial({color:0x51404a,roughness:.5}),rose=new THREE.MeshStandardMaterial({color:0x9b5268,roughness:.55}),suit=new THREE.MeshStandardMaterial({color:0x34384a,roughness:.55}),skin=new THREE.MeshStandardMaterial({color:0xc78d6d,roughness:.8}),cloudmat=new THREE.MeshStandardMaterial({color:0xf4e9dd,transparent:true,opacity:.8,roughness:1});
 function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function cyl(rt,rb,h,mat,x,y,z,n=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
-const floor=box(70,.5,100,new THREE.MeshStandardMaterial({color:0x302432,metalness:.35,roughness:.3}),0,-.3,-20);
-for(let z=-35;z<12;z+=10){for(const x of [-11,11]){cyl(.65,.9,12,marble,x,5.8,z,24);cyl(1.1,1.1,.45,gold,x,11.9,z);cyl(1.05,1.05,.4,gold,x,-.05,z);const arch=new THREE.Mesh(new THREE.TorusGeometry(7, .22, 12, 64, Math.PI),gold);arch.position.set(0,9,z);scene.add(arch)}}
+const floor=box(70,.5,100,new THREE.MeshStandardMaterial({color:0xb9a18d,metalness:.28,roughness:.22}),0,-.3,-20);
+for(let z=-45;z<20;z+=8){for(const x of [-11,11]){cyl(.65,.9,12,marble,x,5.8,z,24);cyl(1.1,1.1,.45,gold,x,11.9,z);cyl(1.05,1.05,.4,gold,x,-.05,z);const arch=new THREE.Mesh(new THREE.TorusGeometry(7, .22, 12, 64, Math.PI),gold);arch.position.set(0,9,z);scene.add(arch)}}
 for(let x=-28;x<=28;x+=4)box(.035,.025,65,gold,x,-.035,-20);
-for(let i=0;i<8;i++){const light=new THREE.PointLight(0xffd18a,18,16);light.position.set((i%2?1:-1)*8,9,-i*7);scene.add(light);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.42),gold);crystal.position.copy(light.position);scene.add(crystal)}
+for(let i=0;i<8;i++){const light=new THREE.PointLight(0xffd18a,65,24);light.position.set((i%2?1:-1)*8,9,-i*7);scene.add(light);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.42),gold);crystal.position.copy(light.position);scene.add(crystal)}
 // A pair of articulated, game-style 3D human placeholders. Replaceable with custom photo-matched GLB characters later.
 function human(x,mat,isGirl){const root=new THREE.Group();root.position.set(x,0,2);scene.add(root);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(isGirl?.42:.38,isGirl?1.05:1.2,6,12),mat);torso.position.y=2.0;torso.castShadow=true;root.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,24,20),skin);head.position.y=3.12;head.scale.set(.82,1.08,.9);head.castShadow=true;root.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.36,20,16,0,Math.PI*2,0,Math.PI*.58),new THREE.MeshStandardMaterial({color:isGirl?0x24141a:0x17131b,roughness:.9}));hair.position.y=3.2;root.add(hair);
 const limbs=[];function limb(px,py,pz,len,material,r=.13){const pivot=new THREE.Group();pivot.position.set(px,py,pz);const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,len-.12,5,10),material);mesh.position.y=-len/2;mesh.castShadow=true;pivot.add(mesh);root.add(pivot);limbs.push(pivot);return pivot}
@@ -90,6 +90,19 @@ function memoryPanel(x,z,n,title){
  g.scale.setScalar(.001);pathMemories.push({g,progress:n/4});
 }
 
+
+ // Bright, unmistakable royal castle entrance: illuminated facade, arch and towers
+ const facade=new THREE.MeshStandardMaterial({color:0xd9c5ae,roughness:.38});
+ box(34,15,2.2,facade,0,7.5,-10);
+ // Open central gate framed by bright pillars and a monumental golden arch
+ box(8,11,2.6,dark,0,5.5,-8.7);
+ for(const x of [-5.2,5.2]){box(1.1,12,2.8,gold,x,6,-8.4);box(1.6,.7,3.2,gold,x,12.2,-8.4);cyl(.8,1.0,1.2,gold,x,13.2,-8.4,12)}
+ const gateArch=new THREE.Mesh(new THREE.TorusGeometry(5.1,.38,16,64,Math.PI),gold);gateArch.position.set(0,10.6,-8.1);scene.add(gateArch);
+ // Bright warm lanterns and glowing wall sconces on both sides
+ for(let z=-7;z>=-43;z-=5){for(const x of [-8.5,8.5]){const lamp=new THREE.PointLight(0xffd48b,95,25);lamp.position.set(x,7,z);scene.add(lamp);const orb=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshBasicMaterial({color:0xffe4a8}));orb.position.copy(lamp.position);scene.add(orb);box(.55,.9,.55,gold,x,6.5,z)}}
+ // Tall side wings and bright upper windows
+ for(const x of [-14,14]){box(5,19,3,marble,x,9.5,-11);for(let y=4;y<17;y+=4){box(1.3,2.2,.16,new THREE.MeshBasicMaterial({color:0xffdca0}),x,y,-9.35)}}
+
 // Grand castle staircase and rooftop terrace
 box(20,.8,18,gold,0,.2,-15);
 for(let i=0;i<16;i++){const z=-7-i*1.35,y=.35+i*.23;box(7,.32,1.4,marble,0,y,z);box(7.3,.12,1.48,gold,0,y+.19,z)}
@@ -97,7 +110,7 @@ for(const x of [-4,4]){box(.5,5,1.1,gold,x,2.8,-9);cyl(.5,.7,.5,gold,x,5.5,-9,8)
 box(20,.7,16,marble,0,4.2,-34);
 for(const x of [-9,9]){box(.45,2.5,.45,gold,x,5.7,-34);cyl(.42,.42,.35,gold,x,7,-34,8)}
 const stars=new THREE.Group();scene.add(stars);for(let i=0;i<500;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color:i%5?0xffdfaa:0xffffff}));s.position.set((Math.random()-.5)*90,Math.random()*35+4,-Math.random()*100);stars.add(s)}
-let progress=0,tab='journey';function setProgress(p){progress=Math.max(0,Math.min(1,p));const cloud=p>.58;camera.position.set(Math.sin(p*2)*1.2,5+p*9,18-p*40);camera.lookAt(0,2+p*7,-12-p*32);man.root.position.z=2-p*28;woman.root.position.z=2-p*28;man.root.position.y=p*5;woman.root.position.y=p*5;man.root.position.x=-.55;woman.root.position.x=.55;scene.fog.density=cloud?.012:.025;scene.background=new THREE.Color(cloud?0x77758f:0x100d1c);document.querySelector('#chapter').textContent=p<.32?'A ROYAL BEGINNING':p<.68?'OUR STORY IN THE STARS':'ABOVE THE CLOUDS';document.querySelector('#sceneTitle').textContent=p<.32?'A walk through our little universe':p<.68?'Every step, a memory':'A sky full of forever';document.querySelector('#sceneSub').textContent=p<.32?'Two hearts, one beautiful journey.':p<.68?'The best chapters are the ones we write together.':'May every new year bring us closer.'}
+let progress=0,tab='journey';function setProgress(p){progress=Math.max(0,Math.min(1,p));const cloud=p>.58;camera.position.set(Math.sin(p*2)*1.2,5+p*9,18-p*40);camera.lookAt(0,2+p*7,-12-p*32);man.root.position.z=2-p*28;woman.root.position.z=2-p*28;man.root.position.y=p*5;woman.root.position.y=p*5;man.root.position.x=-.55;woman.root.position.x=.55;scene.fog.density=cloud?.008:.006;scene.fog.color.set(cloud?0xd8d8ec:0xb99475);scene.background=new THREE.Color(cloud?0xc9c4d9:0xb99475);document.querySelector('#chapter').textContent=p<.32?'A ROYAL BEGINNING':p<.68?'OUR STORY IN THE STARS':'ABOVE THE CLOUDS';document.querySelector('#sceneTitle').textContent=p<.32?'A walk through our little universe':p<.68?'Every step, a memory':'A sky full of forever';document.querySelector('#sceneSub').textContent=p<.32?'Two hearts, one beautiful journey.':p<.68?'The best chapters are the ones we write together.':'May every new year bring us closer.'}
 let last=0;function animate(t){requestAnimationFrame(animate);const time=t*.001;for(const [i,h] of [man,woman].entries()){const swing=Math.sin(time*4+i*.3)*.42;h.legs[0].rotation.x=swing;h.legs[1].rotation.x=-swing;h.arms[0].rotation.x=-swing*.45;h.arms[1].rotation.x=swing*.45;h.root.position.y+=(progress*5+Math.abs(Math.sin(time*4))*.035-h.root.position.y)*.08}hand1.position.set(0,1.95+progress*5,2-progress*28);meTag.position.set(man.root.position.x,4.1+progress*5,man.root.position.z);zoyaTag.position.set(woman.root.position.x,4.1+progress*5,woman.root.position.z);stars.rotation.y=time*.006;clouds.position.x=Math.sin(time*.08)*.7;for(const m of pathMemories){const d=Math.abs(progress-m.progress);const target=d<.24?1:0.001;m.g.scale.lerp(new THREE.Vector3(target,target,target),.06);m.g.position.y=3.4+Math.sin(time*1.2+m.progress*8)*.12}renderer.render(scene,camera)}animate(0);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 addEventListener('scroll',()=>{const r=document.querySelector('#journey').getBoundingClientRect();setProgress(Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))))},{passive:true});setProgress(0);
