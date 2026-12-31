@@ -151,8 +151,40 @@ const fw=document.querySelector('#fireworks');for(let b=0;b<8;b++)for(let i=0;i<
 document.querySelector('#openLetter').addEventListener('click',()=>{document.querySelector('#letterCopy').classList.add('open');document.querySelector('#openLetter').style.display='none'});
 // The letter is already unfolded when the page opens.
 document.querySelector('#letterCopy').classList.add('open');document.querySelector('#openLetter').style.display='none';
-// Auto-play the full castle approach: the couple walks from the entrance up to the rooftop.
-const journeyStart=performance.now();function autoJourney(now){const elapsed=(now-journeyStart)/8500;setProgress(Math.min(1,elapsed));if(elapsed<1)requestAnimationFrame(autoJourney);else{document.querySelector('#sceneTitle').textContent='We made it to the rooftop, Zoya';document.querySelector('#sceneSub').textContent='A new year, a sky full of wishes, and us.'}}
-setProgress(0);requestAnimationFrame(autoJourney);setTimeout(()=>document.querySelector('#intro').classList.add('hide'),900);
+// Cinematic autoplay: the couple walks up to the rooftop, then the page reveals each chapter.
+let cinematicActive=true;
+let userTookControl=false;
+const takeControl=()=>{userTookControl=true;cinematicActive=false};
+addEventListener('wheel',takeControl,{passive:true,once:true});
+addEventListener('touchstart',takeControl,{passive:true,once:true});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))takeControl()},{once:true});
+const journeyStart=performance.now();
+function autoJourney(now){
+  if(!cinematicActive)return;
+  const elapsed=(now-journeyStart)/10000;
+  setProgress(Math.min(1,elapsed));
+  if(elapsed<1)requestAnimationFrame(autoJourney);
+  else{
+    document.querySelector('#sceneTitle').textContent='We made it to the rooftop, Zoya';
+    document.querySelector('#sceneSub').textContent='A new year, a sky full of wishes, and us.';
+    const chapters=[
+      ['#finale',6500],
+      ['#messages',8000],
+      ['#museum',9000],
+      ['#letter',12000]
+    ];
+    let delay=0;
+    for(const [selector,hold] of chapters){
+      delay+=hold;
+      setTimeout(()=>{
+        if(cinematicActive)document.querySelector(selector).scrollIntoView({behavior:'smooth',block:'start'});
+      },delay);
+    }
+    setTimeout(()=>{cinematicActive=false},delay+1800);
+  }
+}
+setProgress(0);
+requestAnimationFrame(autoJourney);
+setTimeout(()=>document.querySelector('#intro').classList.add('hide'),850);
 </script>
 </body></html>
