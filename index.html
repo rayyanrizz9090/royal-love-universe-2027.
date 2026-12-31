@@ -428,7 +428,7 @@ body.journey-started{--cinematic-glow:#f4d79a}
 </style>
 </head><body class="journey-started">
 
-<iframe id="journeyMusic" title="Background music player" width="200" height="200" style="position:fixed;width:200px;height:200px;left:0;top:0;z-index:-1;border:0;opacity:0;pointer-events:none" src="https://www.youtube-nocookie.com/embed/K2bLhrOrYHQ?autoplay=0&mute=0&controls=0&loop=1&playlist=K2bLhrOrYHQ&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2Frayyanrizz9090.github.io" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe id="journeyMusic" title="Background music player" width="200" height="200" style="position:fixed;width:200px;height:200px;right:0;bottom:0;z-index:1;border:0;opacity:.01;pointer-events:none" src="https://www.youtube-nocookie.com/embed/K2bLhrOrYHQ?autoplay=0&mute=0&controls=0&loop=1&playlist=K2bLhrOrYHQ&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2Frayyanrizz9090.github.io" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <button id="musicEnable" type="button" aria-label="Enable background music">♫ ENABLE MUSIC</button>
 
 <div id="midnightLock" role="dialog" aria-modal="true" aria-label="New Year countdown lock"><div class="lock-stars" aria-hidden="true"></div><div class="lock-sky-glow" aria-hidden="true"></div><div class="lock-content"><div class="lock-kicker">A PRIVATE NEW YEAR SURPRISE · RAYYAN & ZOYA</div><div class="midnight-clock" aria-hidden="true"><i class="clock-hand clock-hour"></i><i class="clock-hand clock-minute"></i><i class="clock-hand clock-second"></i><b></b></div><p class="lock-overline">THE JOURNEY OPENS AT MIDNIGHT</p><h1>WAIT FOR<br><em>2027</em></h1><p class="lock-message">This little universe is waiting for the New Year.<br>At exactly 12:00 AM, it will unlock automatically.</p><div class="countdown-frame"><div class="countdown-label">TIME LEFT UNTIL THE NEW YEAR</div><div class="countdown" aria-live="off"><div><strong id="cdDays">00</strong><span>DAYS</span></div><b>:</b><div><strong id="cdHours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="cdMinutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="cdSeconds">00</strong><span>SECONDS</span></div></div></div><div class="lock-progress-wrap"><div class="lock-progress-meta"><span>THE YEAR IS TURNING</span><strong id="lockProgressText">2026 → 2027</strong></div><div class="lock-progress-track"><i id="lockProgress"></i></div><p id="lockMoment" class="lock-moment">A beautiful new chapter is almost here ♡</p></div><div class="lock-foot">NO BUTTON NEEDED · IT UNLOCKS ON ITS OWN ♡</div></div><div class="lock-bottom">31 DECEMBER 2026 &nbsp; · &nbsp; DEPARTURE AT 00:00</div></div>
@@ -517,37 +517,49 @@ body.journey-started{--cinematic-glow:#f4d79a}
 const musicFrame=document.getElementById('journeyMusic');
 const musicButton=document.getElementById('musicEnable');
 if(musicFrame&&musicButton){
- let player=null,playerReady=false,playRequested=false;
- musicButton.textContent='♫ PLAY MUSIC';
- musicButton.disabled=false;
+ let player=null,playerReady=false,apiFailed=false;
+ musicButton.textContent='♫ LOADING MUSIC…';
+ musicButton.disabled=true;
+ function showOpenSong(){
+  apiFailed=true;musicButton.hidden=false;musicButton.disabled=false;
+  musicButton.textContent='♫ OPEN SONG';
+  musicButton.onclick=function(){window.open('https://www.youtube.com/watch?v=K2bLhrOrYHQ','_blank','noopener');};
+ }
  window.onYouTubeIframeAPIReady=function(){
-  if(!window.YT||!window.YT.Player)return;
+  if(!window.YT||!window.YT.Player){showOpenSong();return;}
   player=new YT.Player('journeyMusic',{
    events:{
-    onReady:function(){playerReady=true;musicButton.textContent='♫ PLAY MUSIC';},
+    onReady:function(){playerReady=true;musicButton.disabled=false;musicButton.textContent='♫ PLAY MUSIC';},
     onStateChange:function(event){
      if(event.data===YT.PlayerState.PLAYING){musicButton.hidden=true;}
      else if(event.data===YT.PlayerState.ENDED){try{player.playVideo();}catch(e){}}
+     else if(event.data===YT.PlayerState.PAUSED){musicButton.hidden=false;musicButton.textContent='♫ PLAY MUSIC';}
     },
-    onError:function(){musicButton.hidden=false;musicButton.disabled=false;musicButton.textContent='♫ OPEN SONG';musicButton.onclick=function(){window.open('https://www.youtube.com/watch?v=K2bLhrOrYHQ','_blank','noopener');};}
+    onError:showOpenSong
    }
   });
  };
- function startMusic(){
-  if(!playerReady||!player){musicButton.textContent='♫ PLEASE WAIT…';return;}
-  try{
-   player.unMute();player.setVolume(100);player.playVideo();
-   musicButton.textContent='♫ STARTING…';
-   setTimeout(function(){if(!musicButton.hidden){musicButton.textContent='♫ TAP TO RETRY';musicButton.disabled=false;}},2200);
-  }catch(e){musicButton.textContent='♫ TAP TO RETRY';musicButton.disabled=false;}
- }
  musicButton.addEventListener('click',function(){
-  playRequested=true;
-  if(!playerReady){musicButton.textContent='♫ PLEASE WAIT…';return;}
-  startMusic();
+  if(apiFailed)return;
+  if(!playerReady||!player){musicButton.textContent='♫ STILL LOADING…';return;}
+  try{
+   player.unMute();
+   player.setVolume(100);
+   player.playVideo();
+   musicButton.textContent='♫ STARTING…';
+   setTimeout(function(){
+    if(!musicButton.hidden&&playerReady){musicButton.textContent='♫ TAP TO RETRY';}
+   },2500);
+  }catch(e){musicButton.textContent='♫ TAP TO RETRY';}
  });
- const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.async=true;document.head.appendChild(api);
+ const api=document.createElement('script');
+ api.src='https://www.youtube.com/iframe_api';
+ api.async=true;
+ api.onerror=showOpenSong;
+ document.head.appendChild(api);
+ setTimeout(function(){if(!playerReady&&!apiFailed)showOpenSong();},12000);
 }
+
 const links=document.querySelectorAll('nav a');
 const sections=document.querySelectorAll('.page');
 if('IntersectionObserver' in window){
