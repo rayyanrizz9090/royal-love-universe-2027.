@@ -154,7 +154,26 @@ h1{font-size:clamp(44px,9vw,96px)}h2{font-size:clamp(38px,7vw,72px)}
 #security .officer small{position:absolute;top:122px;left:-22px;width:115px;color:#fff;font:9px 'DM Sans'}
 @media(max-width:600px){.intro-copy{margin-top:75px}.intro-plane{bottom:24%;transform:translateX(-50%) scale(.8)}.intro-couple{bottom:18%}.intro-foot{font-size:6px}.human{transform:scale(.85)}}
 
-</style></head><body>
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+#legacy{display:none!important}body{overflow:hidden!important}
+#game3d{position:fixed;inset:0;z-index:2000;background:#070d1d;color:#fff;font-family:system-ui,sans-serif}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,3vw,34px)}
+#topline{display:flex;justify-content:space-between;align-items:center;gap:12px;text-shadow:0 2px 14px #000}
+#brand3d{font-size:11px;letter-spacing:.28em;color:#f5d79d}
+#chapter3d{font-size:11px;letter-spacing:.18em;color:#fff;opacity:.85}
+#story3d{align-self:center;text-align:center;max-width:760px;margin:auto auto 18px;text-shadow:0 3px 25px #000}
+#story3d h1{font-size:clamp(30px,6vw,68px);line-height:1.02;margin:0 0 12px;color:#fff1d7}
+#story3d p{font-size:clamp(14px,2.2vw,20px);line-height:1.5;margin:0 auto;color:#f4e6d9;max-width:650px}
+#controls3d{display:flex;justify-content:center;align-items:center;gap:12px;pointer-events:auto;margin-top:12px}
+#controls3d button{border:1px solid #f4d79a99;background:#17243bcc;color:#fff1d7;padding:13px 22px;border-radius:30px;font-weight:700;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px)}
+#controls3d button.primary{background:linear-gradient(120deg,#d9b879,#a66c87);color:#171323;border:0}
+#progress3d{height:3px;background:#ffffff35;position:absolute;bottom:0;left:0;right:0}
+#bar3d{height:100%;width:4%;background:#f4d79a;transition:width .5s}
+#hint3d{font-size:10px;letter-spacing:.12em;color:#fff9;text-align:center;margin-top:9px}
+@media(max-width:600px){#hud{padding:14px}#topline{align-items:flex-start}#brand3d{font-size:9px}#chapter3d{font-size:9px}#controls3d button{padding:12px 15px;font-size:10px}#story3d{margin-bottom:8px}}
+</style></head><body><div id="legacy">
 <div id="intro" aria-label="2026 to 2027 flight opening">
  <div class="intro-stars"></div><div class="intro-copy"><div class="intro-kicker">A NEW YEAR JOURNEY · RAYYAN & ZOYA</div>
  <div class="year-change"><span class="year-old">2026</span><span class="year-arrow">→</span><span class="year-new">2027</span></div>
@@ -203,4 +222,127 @@ const intro=document.getElementById('intro');const start=document.getElementById
 if(start&&intro){start.addEventListener('click',()=>{intro.classList.add('departed');setTimeout(()=>{intro.remove();document.getElementById('visa').scrollIntoView({behavior:'smooth'});},1250);});}
 }
 })();
+</script></div>
+<div id="game3d">
+ <canvas id="world"></canvas>
+ <div id="hud">
+  <div id="topline"><div id="brand3d">FOREVER AIRWAYS · 2027</div><div id="chapter3d">CHAPTER 01 / 25</div></div>
+  <div id="story3d"><h1>2026 → 2027</h1><p>Two passengers. One New Year. A whole sky of new memories.</p>
+   <div id="controls3d"><button id="prev3d">← BACK</button><button class="primary" id="next3d">BEGIN OUR JOURNEY</button></div>
+   <div id="hint3d">DRAG TO LOOK AROUND · TAP NEXT TO CONTINUE</div>
+  </div>
+ </div>
+ <div id="progress3d"><div id="bar3d"></div></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.querySelector('#world');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#101a35');scene.fog=new THREE.FogExp2('#101a35',.012);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1200);camera.position.set(0,5,18);
+scene.add(new THREE.HemisphereLight(0xc8dcff,0x403044,2.1));
+const sun=new THREE.DirectionalLight(0xffe0b2,3.5);sun.position.set(-12,22,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;scene.add(sun);
+const fill=new THREE.PointLight(0x8ebcff,45,80);fill.position.set(12,9,-10);scene.add(fill);
+const mat=(color,rough=.65,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const mats={floor:mat('#26344b'),gold:mat('#d6b777',.28,.7),glass:new THREE.MeshPhysicalMaterial({color:'#8ebbd1',roughness:.12,metalness:.25,transparent:true,opacity:.35}),navy:mat('#182942'),white:mat('#e8eaf0',.3,.25),pink:mat('#bd7895'),blue:mat('#3f638e'),skin:mat('#bd886b'),dark:mat('#211e2b'),red:mat('#a84c61'),cloud:new THREE.MeshStandardMaterial({color:'#fff5eb',roughness:1})};
+const root=new THREE.Group();scene.add(root);
+function box(parent,w,h,d,material,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(parent,r1,r2,h,material,x=0,y=0,z=0,segments=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function sphere(parent,r,material,x=0,y=0,z=0,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
+function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g}
+const floor=box(root,180,.4,180,mats.floor,0,-.35,0);
+const airport=group(root);
+box(airport,48,1,24,mat('#d4c5b5'),0,.2,-12);
+box(airport,48,13,1.2,mat('#d7dce4',.4),0,7,-24);
+box(airport,48,1,1.2,mats.gold,0,13.6,-24);
+for(let x=-22;x<=22;x+=7){cyl(airport,.32,.32,13,mats.white,x,7,-18,16);box(airport,5.8,8,.12,mats.glass,x,6.5,-23.3)}
+box(airport,22,1.1,8,mat('#6d5b58'),-2,.8,-4);
+for(let x=-11;x<=11;x+=2.7){box(airport,.16,2,.16,mats.gold,x,2,-4)}
+const sign=box(airport,14,2.4,.35,mats.navy,0,11,-22.8);
+const runway=group(root,0,-.08,20);box(runway,34,.2,90,mat('#171c29'),0,0,0);
+for(let z=-40;z<48;z+=8)box(runway,.35,.05,4,mats.white,0,.14,z);
+for(let x of [-16,16])for(let z=-40;z<48;z+=7)sphere(runway,.13,mats.gold,x,.3,z);
+const counters=group(root,0,0,0);for(let x of [-8,0,8]){box(counters,5,1.5,2,mats.navy,x,1,-2);box(counters,4.7,.1,1.8,mats.gold,x,1.8,-2);box(counters,4,1.2,.08,mats.glass,x,2.5,-2)}
+const scanner=group(root,12,0,-1);box(scanner,3,.25,4,mats.gold,0,1.3,0);for(let x of [-1.2,1.2])box(scanner,.25,2.8,.3,mats.white,x,2.7,0);
+const officer=group(root,14,0,2);
+function person(parent,cloth,hair,scale=1){
+ const p=group(parent);p.scale.setScalar(scale);
+ const body=group(p,0,1.45,0);sphere(body,.43,mat(cloth),0,0,0,.8,1.25,.48);
+ cyl(body,.16,.19,.28,mats.skin,0,.65,0);
+ sphere(body,.29,mats.skin,0,.98,0,.92,1.08,.9);
+ sphere(body,.3,mat(hair),0,1.13,-.06,1,.65,.9);
+ const eyeMat=mat('#181522',.25);sphere(body,.035,eyeMat,-.11,1.02,.25);sphere(body,.035,eyeMat,.11,1.02,.25);
+ const limbs=[];
+ for(let side of [-1,1]){
+  const arm=group(body,side*.42,.35,0);cyl(arm,.105,.085,.85,mat(cloth),0,-.35,0);sphere(arm,.105,mats.skin,0,-.8,0);limbs.push(arm);
+  const leg=group(p,side*.18,.72,0);cyl(leg,.14,.12,.8,mat('#202638'),0,-.4,0);box(leg,.22,.14,.42,mat('#161a25'),0,-.78,.1);limbs.push(leg);
+ }
+ return {p,body,limbs};
+}
+const ray=person(root,'#34577f','#211c25',1.12);ray.p.position.set(-1,0,4);
+const zoya=person(root,'#b66f91','#2b1b26',1.08);zoya.p.position.set(1.1,0,4);
+const cop=person(root,'#203b5e','#1b1c25',1.08);cop.p.position.set(9,0,2);
+const aircraft=group(root,0,7,18);
+const fus=cyl(aircraft,1.15,1.15,22,mats.white,0,0,0,32);fus.rotation.x=Math.PI/2;
+sphere(aircraft,1.14,mats.white,0,0,-11,1,1,.9);
+const wing=box(aircraft,34,.35,5,mat('#b9c8d9',.32,.45),0,-.2,1);wing.rotation.z=.02;
+for(let side of [-1,1]){const eng=cyl(aircraft,.8,.8,3,mat('#60748d',.3,.7),side*7,-1,2,24);eng.rotation.x=Math.PI/2;box(aircraft,5,.3,2,mats.white,side*8,0,8)}
+const tail=box(aircraft,7,.3,3,mats.white,0,2,9);tail.rotation.z=.5;
+for(let x=-.8;x<=.8;x+=.4){sphere(aircraft,.12,mat('#42617e',.2,.2),x,.78,-5,1,1,.5)}
+const clouds=group(root);for(let i=0;i<65;i++){const c=group(clouds,(Math.random()-.5)*120,Math.random()*30-5,-80-Math.random()*180);for(let j=0;j<5;j++)sphere(c,2.5+Math.random()*2,mats.cloud,(Math.random()-.5)*6,Math.random()*2,(Math.random()-.5)*6,1.5,.65,1)}
+const city=group(root,0,-2,-120);for(let i=0;i<90;i++){const x=(Math.random()-.5)*100,z=(Math.random()-.5)*100;const h=2+Math.random()*18;box(city,2+Math.random()*3,h,2+Math.random()*3,mat(['#26344d','#46516b','#80647a'][i%3]),x,h/2,z)}
+const stars=group(root);for(let i=0;i<500;i++)sphere(stars,.07,mat('#fff1cf',.2), (Math.random()-.5)*250,Math.random()*100-10,-80-Math.random()*250);
+const fireworkGroup=group(root);
+function burst(){const center=new THREE.Vector3((Math.random()-.5)*35,8+Math.random()*18,-40-Math.random()*25);const color=new THREE.Color().setHSL(Math.random(),.8,.65);for(let i=0;i<55;i++){const dot=sphere(fireworkGroup,.09,new THREE.MeshBasicMaterial({color}),center.x,center.y,center.z);dot.userData.v=new THREE.Vector3((Math.random()-.5)*.45,Math.random()*.5,(Math.random()-.5)*.45);dot.userData.life=1.5+Math.random();}}
+const scenes=[
+['2026 → 2027','One last flight from 2026 into 2027. Two passengers, one New Year, and a sky full of memories.'],
+['WELCOME TO FOREVER AIRPORT','The terminal lights are glowing. Our journey is ready to begin.'],
+['CHECK-IN: TWO HEARTS','Two boarding passes. One shared destination. Seats together, please.'],
+['PASSPORT CONTROL','Documents verified: Rayyan and Zoya. Valid for a lifetime of new memories.'],
+['SECURITY CHECK','A careful scan, a friendly officer, and two travellers ready for take-off.'],
+['ONE LAST CHECK…','The travel officer checks the names, smiles, and clears both passengers.'],
+['AUTHORIZED TO BOARD','APPROVED. All clear. The gate to 2027 is officially open.'],
+['YOUR FLIGHT TICKET','DEL → FOREVER · FA-2027 · SEATS 01A & 01B · TOGETHER.'],
+['BAGGAGE TAGGED WITH LOVE','Packing patience, laughter, respect and a little silliness for the journey.'],
+['GATE 07 · NOW BOARDING','Final call for Rayyan and Zoya. Please proceed to the aircraft.'],
+['WELCOME ABOARD','Cabin lights are dimming. Your seats are right beside each other.'],
+['THREE… TWO… ONE…','The engines rise. Runway lights rush past. We are lifting into a brand-new year.'],
+['ABOVE THE CITY LIGHTS','Look down at the world below. Ahead: a beautiful new chapter.'],
+['SOMEWHERE ABOVE THE CLOUDS','A quiet sky, soft clouds, and a little note: you deserve every good thing.'],
+['HAPPY NEW YEAR 2027','Midnight arrives. The sky celebrates a fresh beginning.'],
+['MAY YOUR DREAMS TAKE FLIGHT','May every goal feel possible, every effort bring growth, and every day bring courage.'],
+['MORE PEACE, MORE JOY','May your days be lighter, your heart calmer, and your smile more frequent.'],
+['LITTLE MOMENTS, BIG MEMORIES','Coffee dates, silly photos, late-night talks and places still waiting to be explored.'],
+['A FEW PROMISES FOR THE YEAR','Listen with patience. Celebrate each other. Keep kindness and honesty at the centre.'],
+['MOONLIGHT MOMENTS','A peaceful evening, a soft moon, and conversations that never feel rushed.'],
+['A SKY FULL OF STARS','May we never run out of things to discover, celebrate and be grateful for.'],
+['THE DREAM PLANET','A universe where every kind thought becomes a little light.'],
+['WELCOME TO A NEW CHAPTER','Touchdown, 2027. May the year ahead be full of meaningful beginnings.'],
+['YOUR FOREVER MEMBERSHIP','A little keepsake ID for a year of shared memories, care and kindness.'],
+['FOREVER STARTS WITH TODAY','Happy New Year, Zoya. Here’s to growth, joy, kindness and beautiful memories. — Rayyan ♡']
+];
+let chapter=0,clock=0;const target=new THREE.Vector3(0,4,17),look=new THREE.Vector3(0,3,0);let dragging=false,lastX=0,lastY=0,orbitX=0,orbitY=0;
+function setChapter(n){chapter=Math.max(0,Math.min(24,n));document.querySelector('#chapter3d').textContent='CHAPTER '+String(chapter+1).padStart(2,'0')+' / 25';document.querySelector('#story3d h1').textContent=scenes[chapter][0];document.querySelector('#story3d p').textContent=scenes[chapter][1];document.querySelector('#bar3d').style.width=((chapter+1)/25*100)+'%';document.querySelector('#prev3d').style.visibility=chapter===0?'hidden':'visible';document.querySelector('#next3d').textContent=chapter===24?'REPLAY JOURNEY ↻':chapter===0?'BEGIN OUR JOURNEY':'NEXT CHAPTER →';
+ const cam=[ [0,5,18],[0,7,17],[0,4,13],[0,4,12],[12,5,12],[9,4,11],[0,5,12],[0,6,12],[0,5,15],[0,6,14],[0,5,16],[0,8,28],[0,13,34],[0,18,28],[0,12,30],[0,10,28],[0,10,28],[0,8,25],[0,18,30],[0,18,30],[0,18,30],[0,16,32],[0,10,22],[0,7,15],[0,8,20] ][chapter];
+ target.set(...cam);look.set(0,chapter>=11?8:3,chapter>=11?-25:0);
+ airport.visible=chapter<12;runway.visible=chapter>=9&&chapter<=12;counters.visible=chapter===2;scanner.visible=chapter===4;cop.p.visible=chapter===5;ray.p.visible=chapter<12;zoya.p.visible=chapter<12;aircraft.visible=chapter>=9&&chapter<=13;clouds.visible=chapter>=12&&chapter<=21;city.visible=chapter>=12&&chapter<=13;stars.visible=chapter>=13;fireworkGroup.visible=chapter===14||chapter===24;
+ scene.background=new THREE.Color(chapter>=13?'#10132e':'#17253d');scene.fog.color.set(chapter>=13?'#11152e':'#17253d');
+ if(chapter===14||chapter===24)for(let i=0;i<4;i++)setTimeout(burst,i*250);
+}
+document.querySelector('#next3d').addEventListener('click',()=>setChapter(chapter===24?0:chapter+1));
+document.querySelector('#prev3d').addEventListener('click',()=>setChapter(chapter-1));
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;orbitX+=(e.clientX-lastX)*.004;orbitY+=(e.clientY-lastY)*.003;orbitY=THREE.MathUtils.clamp(orbitY,-.35,.45);lastX=e.clientX;lastY=e.clientY});
+function animate(){requestAnimationFrame(animate);clock+=.016;const desired=target.clone();desired.x+=Math.sin(orbitX)*9;desired.y+=orbitY*12;camera.position.lerp(desired,.025);camera.lookAt(look);
+ ray.limbs[0].rotation.z=Math.sin(clock*3)*.12;zoya.limbs[0].rotation.z=Math.sin(clock*3+.8)*.12;
+ aircraft.position.y=7+Math.sin(clock*.7)*.45;if(chapter>=11&&chapter<=13){aircraft.position.z=18-(chapter-11)*25;aircraft.rotation.z=-.08}
+ clouds.position.z+=.025;if(clouds.position.z>30)clouds.position.z=0;
+ fireworkGroup.children.forEach(o=>{if(o.userData.v){o.position.add(o.userData.v);o.userData.v.y-=.009;o.userData.life-=.016;if(o.userData.life<=0){fireworkGroup.remove(o);o.geometry.dispose();}}});
+ renderer.render(scene,camera)}
+setChapter(0);animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script></body></html>
