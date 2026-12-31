@@ -235,7 +235,36 @@ h1{font-size:clamp(44px,9vw,96px)}h2{font-size:clamp(38px,7vw,72px)}
 @keyframes finalTwinkle{from{transform:translateY(0) rotate(0) scale(.75);opacity:.25}to{transform:translateY(-14px) rotate(35deg) scale(1.25);opacity:1}}
 @media(max-width:600px){.letter-sheet{padding:27px 24px}.letter-sheet:before{inset:7px}.letter-sheet p{line-height:1.48}.letter-page{padding-top:95px;padding-bottom:55px}}
 @media(prefers-reduced-motion:reduce){.final-sparkles i{animation:none}}
+
+/* Automatic midnight lock */
+body.midnight-locked{overflow:hidden!important;height:100svh}
+#midnightLock{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#47304f 0%,#211b3b 48%,#090817 100%);color:#fff5e8;text-align:center;padding:28px 18px;opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 1.4s ease}
+#midnightLock.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.lock-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 22%,#ffe8b9 60%,transparent),radial-gradient(1px 1px at 78% 16%,#fff 60%,transparent),radial-gradient(2px 2px at 88% 70%,#f4d79a 60%,transparent),radial-gradient(1px 1px at 22% 82%,#fff 60%,transparent),radial-gradient(1px 1px at 54% 9%,#fff 60%,transparent),radial-gradient(2px 2px at 42% 74%,#f4d79a 60%,transparent);background-size:310px 260px;animation:lockStarDrift 24s linear infinite;opacity:.75}
+@keyframes lockStarDrift{to{background-position:310px 260px}}
+.lock-content{position:relative;z-index:1;width:min(650px,100%);animation:lockRise 1.2s both}
+@keyframes lockRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.lock-kicker,.lock-overline,.countdown-label,.lock-foot,.lock-bottom{font-family:'DM Sans',sans-serif;letter-spacing:.2em;font-size:10px;color:#f4d79a}
+.lock-emblem{font-size:40px;color:#f4d79a;margin:20px 0 10px;text-shadow:0 0 24px #f4d79a88;animation:lockPulse 2.4s ease-in-out infinite}
+@keyframes lockPulse{50%{transform:scale(1.18) rotate(15deg);text-shadow:0 0 38px #f4d79a}}
+.lock-content h1{font-size:clamp(54px,12vw,100px);line-height:.83;letter-spacing:.04em;margin:18px 0 22px;font-weight:500}
+.lock-content h1 em{font-style:normal;color:#f4d79a;text-shadow:0 0 36px #e5b86b55}
+.lock-message{font-size:clamp(17px,3vw,22px);line-height:1.5;color:#f6e8dd;margin:0 auto 30px}
+.countdown-frame{border:1px solid #f4d79a77;background:#ffffff0b;backdrop-filter:blur(12px);border-radius:18px;padding:20px clamp(12px,4vw,30px);box-shadow:0 18px 60px #0005}
+.countdown-label{margin-bottom:18px}
+.countdown{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,23px);font-family:'DM Sans',sans-serif}
+.countdown>div{display:grid;gap:6px;min-width:50px}
+.countdown strong{font-size:clamp(32px,8vw,58px);font-weight:500;font-variant-numeric:tabular-nums;color:#fff8ed;line-height:1}
+.countdown span{font-size:9px;letter-spacing:.16em;color:#e8c994}
+.countdown>b{font-size:clamp(25px,6vw,42px);font-weight:300;color:#dcbf8b;transform:translateY(-7px)}
+.lock-foot{margin-top:26px;font-size:9px}
+.lock-bottom{position:absolute;bottom:22px;left:12px;right:12px;font-size:9px;color:#cdb58d}
+.midnight-burst{position:fixed;z-index:100000;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 #f4d79a;animation:midnightBurst 1.8s ease-out forwards}
+@keyframes midnightBurst{0%{box-shadow:0 0 0 0 #f4d79a,0 0 0 0 #f5c4d8,0 0 0 0 #fff;opacity:1}100%{box-shadow:0 -85px 0 -2px #f4d79a,60px -60px 0 -2px #f5c4d8,85px 0 0 -2px #fff,60px 60px 0 -2px #f4d79a,0 85px 0 -2px #f5c4d8,-60px 60px 0 -2px #fff,-85px 0 0 -2px #f4d79a,-60px -60px 0 -2px #f5c4d8;opacity:0}}
+@media(max-width:420px){.countdown{gap:7px}.countdown>div{min-width:42px}.countdown strong{font-size:30px}.countdown span{font-size:8px}.lock-kicker{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.lock-stars,.lock-emblem,.lock-content{animation:none}}
 </style></head><body>
+<div id="midnightLock" role="dialog" aria-modal="true" aria-label="New Year countdown lock"><div class="lock-stars" aria-hidden="true"></div><div class="lock-content"><div class="lock-kicker">A PRIVATE NEW YEAR SURPRISE · RAYYAN & ZOYA</div><div class="lock-emblem">✧</div><p class="lock-overline">THE JOURNEY OPENS AT MIDNIGHT</p><h1>WAIT FOR<br><em>2027</em></h1><p class="lock-message">This little universe is waiting for the New Year.<br>At exactly 12:00 AM, it will unlock automatically.</p><div class="countdown-frame"><div class="countdown-label">TIME LEFT UNTIL THE NEW YEAR</div><div class="countdown" aria-live="off"><div><strong id="cdDays">00</strong><span>DAYS</span></div><b>:</b><div><strong id="cdHours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="cdMinutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="cdSeconds">00</strong><span>SECONDS</span></div></div></div><div class="lock-foot">NO BUTTON NEEDED · IT UNLOCKS ON ITS OWN ♡</div></div><div class="lock-bottom">31 DECEMBER 2026 &nbsp; · &nbsp; DEPARTURE AT 00:00</div></div>
 <div id="intro" aria-label="2026 to 2027 flight opening">
  <div class="intro-stars"></div><div class="intro-copy"><div class="intro-kicker">A NEW YEAR JOURNEY · RAYYAN & ZOYA</div>
  <div class="year-change"><span class="year-old">2026</span><span class="year-arrow">→</span><span class="year-new">2027</span></div>
@@ -275,6 +304,35 @@ h1{font-size:clamp(44px,9vw,96px)}h2{font-size:clamp(38px,7vw,72px)}
 <section class="page chapter c25 letter-page final-letter-page" id="finale"><div class="final-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div><div class="chapterinner letter-inner"><div class="kicker">CHAPTER 25 / 25 · THE FINAL PAGE</div><div class="eyebrow">25 · MY NEW YEAR WISH</div><div class="letter-sheet final-letter-sheet"><div class="letter-top">♡ THE LAST LETTER OF 2026 ♡</div><h1>My Dearest Zoya,</h1><p>If you have reached this final page, then we have travelled through this little universe together — from the first countdown to the clouds, from the airport to our dream castle, and finally to the beginning of a brand-new year.</p><p>I made these pages because I wanted to give you something different: a small world filled with memories, imagination, and words that I might not always know how to say perfectly out loud. But there is one thing I want to say clearly: I am grateful that our paths crossed, and I am excited for all the beautiful things life still has waiting for you.</p><p>When the clock turns to 2027, I hope you make a wish that is bigger than your fears. I hope you chase your goals without doubting your worth. I hope you laugh until your cheeks hurt, find beauty in unexpected places, feel proud of how far you have come, and always have the courage to begin again. You deserve a year filled with peace, good health, meaningful success, sincere people, and moments that make your heart feel light.</p><p>And for us, I wish for something simple and precious: more time together, more honest conversations, more patience, more trust, more laughter, and memories that feel like home. I don't need every day to be extraordinary. I just hope we keep making ordinary days meaningful by showing up for each other with care and respect.</p><p>Zoya, never forget that your dreams belong to you. Keep growing into the person you want to become. Keep your kindness, protect your peace, celebrate your progress, and never dim your light. I will be cheering for every new chapter you write for yourself.</p><p>So here is my final wish for this year: may 2027 be gentle with you, generous with opportunities, and full of reasons to smile. May it bring you closer to everything you have been working for. And may we create a few wonderful chapters together along the way.</p><p class="final-strong">The year may change at midnight, but the memories we make and the care we choose to show are what make a story last. Thank you for being one of the brightest parts of mine.</p><div class="letter-sign final-sign">Happy New Year 2027, Zoya!<br><span>With all my love and warmest wishes,<br>Rayyan ♡</span></div><div class="letter-bottom">31 · 12 · 2026 &nbsp; ✧ &nbsp; OUR NEXT CHAPTER BEGINS</div></div><div class="finalheart">♥</div><h2 class="forevertitle">HAPPY NEW YEAR</h2><div class="finalseal">2027 · A NEW CHAPTER · A THOUSAND POSSIBILITIES</div><button class="secret-open" id="openSecret" type="button">OPEN ONE LAST LITTLE SURPRISE ✦</button></div><div class="pagecount">25 — 25</div></section>
 <div class="journey-progress" aria-hidden="true"><span id="journeyProgressFill"></span></div><div class="journey-hud"><span id="chapterCounter">CHAPTER 01 / 26</span><button id="soundFxToggle" type="button" aria-pressed="false">SOUND FX: OFF</button><button id="backToTop" type="button" aria-label="Back to beginning">↑ TOP</button></div><div id="memoryModal" role="dialog" aria-modal="true" aria-label="Memory museum"><div class="memory-paper"><div class="kicker">MEMORY MUSEUM · RAYYAN & ZOYA</div><h2 id="memoryTitle">A little memory</h2><p id="memoryText"></p><button class="secret-close" id="closeMemory" type="button">BACK TO THE MUSEUM</button></div></div><div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Our first date photo"><button type="button" id="closePhoto">CLOSE ✕</button><img alt="Rayyan and Zoya — first date, full screen" src="" id="lightboxPhoto"></div>
 <script>
+
+/* Countdown to local midnight: 1 January 2027. The lock removes itself automatically. */
+(function(){
+ const gate=document.getElementById('midnightLock');
+ if(!gate)return;
+ const target=new Date(2027,0,1,0,0,0,0).getTime();
+ const ids={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
+ let timer=null,done=false;
+ function pad(n){return String(n).padStart(2,'0')}
+ function unlock(){
+  if(done)return;done=true;if(timer)clearInterval(timer);
+  document.body.classList.remove('midnight-locked');
+  gate.classList.add('unlocked');
+  for(let i=0;i<5;i++){const burst=document.createElement('i');burst.className='midnight-burst';burst.style.setProperty('--x',(12+i*19)+'vw');burst.style.setProperty('--y',(22+(i%2)*48)+'vh');document.body.appendChild(burst);setTimeout(()=>burst.remove(),1900);}
+  setTimeout(()=>gate.remove(),1600);
+ }
+ function tick(){
+  const diff=target-Date.now();
+  if(diff<=0){unlock();return;}
+  const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
+  if(ids.days)ids.days.textContent=pad(days);
+  if(ids.hours)ids.hours.textContent=pad(hours);
+  if(ids.minutes)ids.minutes.textContent=pad(minutes);
+  if(ids.seconds)ids.seconds.textContent=pad(seconds);
+ }
+ if(Date.now()>=target){gate.remove();return;}
+ document.body.classList.add('midnight-locked');tick();timer=setInterval(tick,250);
+})();
+
 (function(){
 const links=document.querySelectorAll('nav a');
 const sections=document.querySelectorAll('.page');
